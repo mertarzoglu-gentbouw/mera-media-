@@ -211,6 +211,10 @@ def reel(spec, uit, fps=30):
     proc.stdin.close(); proc.wait()
     if proc.returncode:
         raise SystemExit("ffmpeg mislukt")
+    # eigen Mera-muziek eronder (rechtenvrij, zie tools/mera_muziek.py)
+    import mera_reel
+    stil = uit + ".stil.mp4"; os.replace(uit, stil)
+    mera_reel.muziek(stil, uit, spec.get("muziek", "auto")); os.remove(stil)
 
 
 if __name__ == "__main__":
