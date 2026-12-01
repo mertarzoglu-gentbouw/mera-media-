@@ -4,6 +4,10 @@
 Gebruik:
   python3 tools/mera_media.py beeld spec.json uit.jpg
   python3 tools/mera_media.py reel  spec.json uit.mp4
+  python3 tools/mera_media.py foto  spec.json uit.jpg     echte foto (1080x1350) met het originele logo
+
+Logo: altijd het originele bestand, nooit nagetekend of vervormd:
+  logo-wit-hd.png op een donkere achtergrond, logo-hd.png op een lichte achtergrond.
 
 spec.json:
   {"titel": "NOG 1 WEEK",                       # 1-3 woorden, hoofdletters
@@ -11,12 +15,19 @@ spec.json:
    "sub": "PVC en aluminium, op maat",          # optioneel
    "extra_klein": "Tot en met",                 # optioneel
    "extra_groot": "zaterdag 5 december"}        # optioneel
+
+spec.json voor foto:
+  {"foto": "pad/naar/foto.jpg",                 # echte werf- of realisatiefoto
+   "focus": 0.5,                                # optioneel: 0 links ... 1 rechts
+   "titel": "Strak afgewerkt",                  # optioneel, max. 4 woorden
+   "sub": "Aluminium schuifraam, Gent"}         # optioneel
 """
 import json, os, subprocess, sys, glob
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOGO = os.path.join(ROOT, "logo-donker.png")
+LOGO = os.path.join(ROOT, "logo-wit-hd.png")      # origineel logo, versie voor donkere achtergrond
+LOGO_LICHT = os.path.join(ROOT, "logo-hd.png")   # origineel logo, versie voor lichte achtergrond
 BG = (14, 16, 15); WIT = (255, 255, 255); GROEN = (23, 83, 0); LICHTGROEN = (120, 200, 90)
 GRIJS = (200, 206, 202); LIJN = (50, 56, 53); RAAM = (38, 44, 41); SUBGROEN = (214, 232, 206)
 
@@ -73,8 +84,8 @@ def titel_font(d, titel, maxw, maxh, start=190, minimum=90):
     return ft, wrap(d, titel, ft, maxw), minimum
 
 
-def logo(breedte):
-    lg = Image.open(LOGO).convert("RGBA")
+def logo(breedte, licht=False):
+    lg = Image.open(LOGO_LICHT if licht else LOGO).convert("RGBA")
     r = breedte / lg.size[0]
     return lg.resize((breedte, int(lg.size[1] * r)), Image.LANCZOS)
 
@@ -138,6 +149,36 @@ def beeld(spec, uit):
         d.text((x, y2), spec["extra_groot"], font=f(64, 800), fill=WIT)
     voet(d, W, voet_y)
     im.save(uit, quality=88)
+
+
+def foto(spec, uit):
+    """Echte foto als post: 1080x1350, rustige kleur, origineel logo linksboven (vaste plaats en grootte)."""
+    from PIL import ImageOps, ImageEnhance
+    W, H, x = 1080, 1350, 70
+    src = ImageOps.exif_transpose(Image.open(spec["foto"])).convert("RGB")
+    sw, sh = src.size; r = max(W / sw, H / sh)
+    src = src.resize((int(sw * r + 0.5), int(sh * r + 0.5)), Image.LANCZOS)
+    fx = float(spec.get("focus", 0.5)); left = int((src.size[0] - W) * min(1, max(0, fx))); top = (src.size[1] - H) // 2
+    im = src.crop((left, top, left + W, top + H))
+    im = ImageEnhance.Contrast(im).enhance(1.04); im = ImageEnhance.Color(im).enhance(0.92)
+    # zachte donkere verloop bovenaan, zodat de witte logoversie altijd leesbaar is
+    grad = Image.new("L", (1, 380)); grad.putdata([int(205 * (1 - i / 379) ** 1.3) for i in range(380)])
+    zwart = Image.new("RGB", (W, 380), (10, 11, 10))
+    im.paste(zwart, (0, 0), grad.resize((W, 380)))
+    heeft_tekst = bool(spec.get("titel") or spec.get("sub"))
+    if heeft_tekst:
+        g2 = Image.new("L", (1, 420)); g2.putdata([int(185 * (i / 419) ** 1.4) for i in range(420)])
+        im.paste(Image.new("RGB", (W, 420), (10, 11, 10)), (0, H - 420), g2.resize((W, 420)))
+    lg = logo(300); im.paste(lg, (x, 64), lg)
+    d = ImageDraw.Draw(im)
+    if heeft_tekst:
+        y = H - 92
+        if spec.get("sub"):
+            d.text((x, y - 34), spec["sub"], font=f(30, 500), fill=GRIJS); y -= 52
+        if spec.get("titel"):
+            ft = f(58, 700); d.text((x, y - 66), spec["titel"], font=ft, fill=WIT)
+            d.line([(x, y - 86), (x + 64, y - 86)], fill=LICHTGROEN, width=3)
+    im.save(uit, quality=90)
 
 
 def ease(t):
@@ -220,5 +261,7 @@ def reel(spec, uit, fps=30):
 if __name__ == "__main__":
     soort, specpad, uit = sys.argv[1:4]
     spec = json.load(open(specpad, encoding="utf-8"))
-    (beeld if soort == "beeld" else reel)(spec, uit)
+    if soort == "foto" and not os.path.isabs(spec.get("foto", "")):
+        spec["foto"] = os.path.join(os.path.dirname(os.path.abspath(specpad)), spec["foto"])
+    {"beeld": beeld, "reel": reel, "foto": foto}[soort](spec, uit)
     print(uit)
