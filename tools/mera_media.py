@@ -20,7 +20,8 @@ spec.json voor foto:
   {"foto": "pad/naar/foto.jpg",                 # echte werf- of realisatiefoto
    "focus": 0.5,                                # optioneel: 0 links ... 1 rechts
    "titel": "Strak afgewerkt",                  # optioneel, max. 4 woorden
-   "sub": "Aluminium schuifraam, Gent"}         # optioneel
+   "sub": "Aluminium schuifraam, Gent",         # optioneel
+   "formaat": "story"}                          # optioneel: 1080x1920 voor een story
 """
 import json, os, subprocess, sys, glob
 from PIL import Image, ImageDraw, ImageFont
@@ -154,7 +155,7 @@ def beeld(spec, uit):
 def foto(spec, uit):
     """Echte foto als post: 1080x1350, rustige kleur, origineel logo linksboven (vaste plaats en grootte)."""
     from PIL import ImageOps, ImageEnhance
-    W, H, x = 1080, 1350, 70
+    W, H, x = (1080, 1920, 70) if spec.get("formaat") == "story" else (1080, 1350, 70)
     src = ImageOps.exif_transpose(Image.open(spec["foto"])).convert("RGB")
     sw, sh = src.size; r = max(W / sw, H / sh)
     src = src.resize((int(sw * r + 0.5), int(sh * r + 0.5)), Image.LANCZOS)
@@ -172,7 +173,7 @@ def foto(spec, uit):
     lg = logo(300); im.paste(lg, (x, 64), lg)
     d = ImageDraw.Draw(im)
     if heeft_tekst:
-        y = H - 92
+        y = H - (260 if spec.get("formaat") == "story" else 92)
         if spec.get("sub"):
             d.text((x, y - 34), spec["sub"], font=f(30, 500), fill=GRIJS); y -= 52
         if spec.get("titel"):
