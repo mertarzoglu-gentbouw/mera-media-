@@ -1421,7 +1421,7 @@
   {
    "van": 6.5,
    "tot": 9.6,
-   "tekst": "Het isoleert erg goed en vraagt weinig onderhoud."
+   "tekst": "Het isoleert zeer goed en vraagt geen onderhoud."
   },
   {
    "van": 10.4,
@@ -1431,7 +1431,7 @@
   {
    "van": 13.4,
    "tot": 16.3,
-   "tekst": "Sterk en stijf: slanke profielen en grote glaspartijen."
+   "tekst": "Slanke profielen, een moderne uitstraling en grote glaspartijen."
   }
  ],
  "kaarten": [
@@ -1443,19 +1443,19 @@
     {
      "titel": "PVC",
      "punten": [
-      "Isoleert erg goed",
-      "Weinig onderhoud"
+      "Isoleert zeer goed",
+      "Geen onderhoud nodig"
      ]
     },
     {
      "titel": "Aluminium",
      "punten": [
       "Slanke profielen",
-      "Grote, zware ramen"
+      "Grote glaspartijen"
      ]
     }
    ],
-   "onder": "Beide isoleren goed. Twijfelt u? Bij de gratis opmeting tonen wij u beide.",
+   "onder": "Beide voldoen aan de Vlaamse EPB-eisen. Twijfelt u? Bij de gratis opmeting tonen wij u beide.",
    "y": 1040
   }
  ]
