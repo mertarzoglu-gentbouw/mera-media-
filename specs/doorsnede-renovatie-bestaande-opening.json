@@ -1,54 +1,1359 @@
 {
  "reeks": "WAT ZIT ERIN?  ·  02",
- "hook": ["Nieuwe ramen in de", "*bestaande opening?*"],
- "hook_grootte": 80,
+ "hook": [
+  "Nieuwe ramen:",
+  "*wat gebeurt er binnen?*"
+ ],
+ "hook_grootte": 70,
  "duur": 21.5,
  "muziek": "auto",
  "objecten": {
-  "muur": {"schaal": 0.5, "lengte": 200, "delen": [
-   {"id": "m_links", "kleur": "pleister", "poly": [[100,100],[300,100],[300,1700],[100,1700]]},
-   {"id": "m_rechts", "kleur": "pleister", "poly": [[1300,100],[1500,100],[1500,1700],[1300,1700]]},
-   {"id": "m_onder", "kleur": "pleister", "poly": [[300,100],[1300,100],[1300,300],[300,300]]},
-   {"id": "m_boven", "kleur": "pleister", "poly": [[300,1500],[1300,1500],[1300,1700],[300,1700]]},
-   {"id": "oud_l", "kleur": "hout", "z0": 70, "lengte": 60, "poly": [[300,300],[390,300],[390,1500],[300,1500]], "uit": {"t": 3.7, "duur": 1.4, "naar": [0, 260, -800]}},
-   {"id": "oud_r", "kleur": "hout", "z0": 70, "lengte": 60, "poly": [[1210,300],[1300,300],[1300,1500],[1210,1500]], "uit": {"t": 3.7, "duur": 1.4, "naar": [0, 260, -800]}},
-   {"id": "oud_o", "kleur": "hout", "z0": 70, "lengte": 60, "poly": [[390,300],[1210,300],[1210,390],[390,390]], "uit": {"t": 3.7, "duur": 1.4, "naar": [0, 260, -800]}},
-   {"id": "oud_b", "kleur": "hout", "z0": 70, "lengte": 60, "poly": [[390,1410],[1210,1410],[1210,1500],[390,1500]], "uit": {"t": 3.7, "duur": 1.4, "naar": [0, 260, -800]}},
-   {"id": "oud_glas", "kleur": [120, 150, 146], "z0": 100, "lengte": 6, "poly": [[390,390],[1210,390],[1210,1410],[390,1410]], "uit": {"t": 3.7, "duur": 1.4, "naar": [0, 260, -800]}},
-   {"id": "k_l", "kleur": "pvc", "z0": 70, "lengte": 76, "poly": [[340,340],[410,340],[410,1460],[340,1460]], "in": {"t": 6.6, "duur": 1.3, "van": [0, 260, -800]}},
-   {"id": "k_r", "kleur": "pvc", "z0": 70, "lengte": 76, "poly": [[1190,340],[1260,340],[1260,1460],[1190,1460]], "in": {"t": 6.6, "duur": 1.3, "van": [0, 260, -800]}},
-   {"id": "k_o", "kleur": "pvc", "z0": 70, "lengte": 76, "poly": [[410,340],[1190,340],[1190,410],[410,410]], "in": {"t": 6.6, "duur": 1.3, "van": [0, 260, -800]}},
-   {"id": "k_b", "kleur": "pvc", "z0": 70, "lengte": 76, "poly": [[410,1390],[1190,1390],[1190,1460],[410,1460]], "in": {"t": 6.6, "duur": 1.3, "van": [0, 260, -800]}},
-   {"id": "glas", "kleur": "glas", "z0": 100, "lengte": 24, "poly": [[410,410],[1190,410],[1190,1390],[410,1390]], "in": {"t": 6.7, "duur": 1.3, "van": [0, 260, -800]}},
-   {"id": "p_l", "kleur": "wit", "prio": 1, "z0": 70, "lengte": 40, "poly": [[300,300],[340,300],[340,1500],[300,1500]], "in": {"t": 10.2, "duur": 1.0, "van": [0, 0, -420]}},
-   {"id": "p_r", "kleur": "wit", "prio": 1, "z0": 70, "lengte": 40, "poly": [[1260,300],[1300,300],[1300,1500],[1260,1500]], "in": {"t": 10.35, "duur": 1.0, "van": [0, 0, -420]}},
-   {"id": "p_o", "kleur": "wit", "prio": 1, "z0": 70, "lengte": 40, "poly": [[340,300],[1260,300],[1260,340],[340,340]], "in": {"t": 10.5, "duur": 1.0, "van": [0, 0, -420]}},
-   {"id": "p_b", "kleur": "wit", "prio": 1, "z0": 70, "lengte": 40, "poly": [[340,1460],[1260,1460],[1260,1500],[340,1500]], "in": {"t": 10.65, "duur": 1.0, "van": [0, 0, -420]}},
-   {"id": "o_l", "kleur": "isolatie", "prio": 3, "z0": -4, "lengte": 4, "poly": [[284,284],[300,284],[300,1516],[284,1516]], "in": {"t": 9.6, "duur": 0.6, "van": [0, 0, -80]}, "uit": {"t": 15.4, "duur": 0.6, "naar": [0, 0, -80]}},
-   {"id": "o_r", "kleur": "isolatie", "prio": 3, "z0": -4, "lengte": 4, "poly": [[1300,284],[1316,284],[1316,1516],[1300,1516]], "in": {"t": 9.6, "duur": 0.6, "van": [0, 0, -80]}, "uit": {"t": 15.4, "duur": 0.6, "naar": [0, 0, -80]}},
-   {"id": "o_o", "kleur": "isolatie", "prio": 3, "z0": -4, "lengte": 4, "poly": [[300,284],[1300,284],[1300,300],[300,300]], "in": {"t": 9.6, "duur": 0.6, "van": [0, 0, -80]}, "uit": {"t": 15.4, "duur": 0.6, "naar": [0, 0, -80]}},
-   {"id": "o_b", "kleur": "isolatie", "prio": 3, "z0": -4, "lengte": 4, "poly": [[300,1500],[1300,1500],[1300,1516],[300,1516]], "in": {"t": 9.6, "duur": 0.6, "van": [0, 0, -80]}, "uit": {"t": 15.4, "duur": 0.6, "naar": [0, 0, -80]}}
-  ]}
+  "muur": {
+   "schaal": 0.5,
+   "lengte": 200,
+   "delen": [
+    {
+     "id": "m_links",
+     "kleur": "pleister",
+     "poly": [
+      [
+       100,
+       100
+      ],
+      [
+       300,
+       100
+      ],
+      [
+       300,
+       1700
+      ],
+      [
+       100,
+       1700
+      ]
+     ]
+    },
+    {
+     "id": "m_rechts",
+     "kleur": "pleister",
+     "poly": [
+      [
+       1300,
+       100
+      ],
+      [
+       1500,
+       100
+      ],
+      [
+       1500,
+       1700
+      ],
+      [
+       1300,
+       1700
+      ]
+     ]
+    },
+    {
+     "id": "m_onder",
+     "kleur": "pleister",
+     "poly": [
+      [
+       300,
+       100
+      ],
+      [
+       1300,
+       100
+      ],
+      [
+       1300,
+       300
+      ],
+      [
+       300,
+       300
+      ]
+     ]
+    },
+    {
+     "id": "m_boven",
+     "kleur": "pleister",
+     "poly": [
+      [
+       300,
+       1500
+      ],
+      [
+       1300,
+       1500
+      ],
+      [
+       1300,
+       1700
+      ],
+      [
+       300,
+       1700
+      ]
+     ]
+    },
+    {
+     "id": "oud_l",
+     "kleur": "hout",
+     "z0": 70,
+     "lengte": 60,
+     "poly": [
+      [
+       300,
+       300
+      ],
+      [
+       390,
+       300
+      ],
+      [
+       390,
+       1500
+      ],
+      [
+       300,
+       1500
+      ]
+     ],
+     "uit": {
+      "t": 3.7,
+      "duur": 1.4,
+      "naar": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "oud_r",
+     "kleur": "hout",
+     "z0": 70,
+     "lengte": 60,
+     "poly": [
+      [
+       1210,
+       300
+      ],
+      [
+       1300,
+       300
+      ],
+      [
+       1300,
+       1500
+      ],
+      [
+       1210,
+       1500
+      ]
+     ],
+     "uit": {
+      "t": 3.7,
+      "duur": 1.4,
+      "naar": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "oud_o",
+     "kleur": "hout",
+     "z0": 70,
+     "lengte": 60,
+     "poly": [
+      [
+       390,
+       300
+      ],
+      [
+       1210,
+       300
+      ],
+      [
+       1210,
+       390
+      ],
+      [
+       390,
+       390
+      ]
+     ],
+     "uit": {
+      "t": 3.7,
+      "duur": 1.4,
+      "naar": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "oud_b",
+     "kleur": "hout",
+     "z0": 70,
+     "lengte": 60,
+     "poly": [
+      [
+       390,
+       1410
+      ],
+      [
+       1210,
+       1410
+      ],
+      [
+       1210,
+       1500
+      ],
+      [
+       390,
+       1500
+      ]
+     ],
+     "uit": {
+      "t": 3.7,
+      "duur": 1.4,
+      "naar": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "oud_glas",
+     "kleur": [
+      120,
+      150,
+      146
+     ],
+     "z0": 100,
+     "lengte": 6,
+     "poly": [
+      [
+       390,
+       390
+      ],
+      [
+       1210,
+       390
+      ],
+      [
+       1210,
+       1410
+      ],
+      [
+       390,
+       1410
+      ]
+     ],
+     "uit": {
+      "t": 3.7,
+      "duur": 1.4,
+      "naar": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "k_l",
+     "kleur": "pvc",
+     "z0": 70,
+     "lengte": 76,
+     "poly": [
+      [
+       340,
+       340
+      ],
+      [
+       410,
+       340
+      ],
+      [
+       410,
+       1460
+      ],
+      [
+       340,
+       1460
+      ]
+     ],
+     "in": {
+      "t": 6.6,
+      "duur": 1.3,
+      "van": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "k_r",
+     "kleur": "pvc",
+     "z0": 70,
+     "lengte": 76,
+     "poly": [
+      [
+       1190,
+       340
+      ],
+      [
+       1260,
+       340
+      ],
+      [
+       1260,
+       1460
+      ],
+      [
+       1190,
+       1460
+      ]
+     ],
+     "in": {
+      "t": 6.6,
+      "duur": 1.3,
+      "van": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "k_o",
+     "kleur": "pvc",
+     "z0": 70,
+     "lengte": 76,
+     "poly": [
+      [
+       410,
+       340
+      ],
+      [
+       1190,
+       340
+      ],
+      [
+       1190,
+       410
+      ],
+      [
+       410,
+       410
+      ]
+     ],
+     "in": {
+      "t": 6.6,
+      "duur": 1.3,
+      "van": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "k_b",
+     "kleur": "pvc",
+     "z0": 70,
+     "lengte": 76,
+     "poly": [
+      [
+       410,
+       1390
+      ],
+      [
+       1190,
+       1390
+      ],
+      [
+       1190,
+       1460
+      ],
+      [
+       410,
+       1460
+      ]
+     ],
+     "in": {
+      "t": 6.6,
+      "duur": 1.3,
+      "van": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "glas",
+     "kleur": "glas",
+     "z0": 100,
+     "lengte": 24,
+     "poly": [
+      [
+       410,
+       410
+      ],
+      [
+       1190,
+       410
+      ],
+      [
+       1190,
+       1390
+      ],
+      [
+       410,
+       1390
+      ]
+     ],
+     "in": {
+      "t": 6.7,
+      "duur": 1.3,
+      "van": [
+       0,
+       260,
+       -800
+      ]
+     }
+    },
+    {
+     "id": "p_l",
+     "kleur": "wit",
+     "prio": 1,
+     "z0": 70,
+     "lengte": 40,
+     "poly": [
+      [
+       300,
+       300
+      ],
+      [
+       340,
+       300
+      ],
+      [
+       340,
+       1500
+      ],
+      [
+       300,
+       1500
+      ]
+     ],
+     "in": {
+      "t": 10.2,
+      "duur": 1.0,
+      "van": [
+       0,
+       0,
+       -420
+      ]
+     }
+    },
+    {
+     "id": "p_r",
+     "kleur": "wit",
+     "prio": 1,
+     "z0": 70,
+     "lengte": 40,
+     "poly": [
+      [
+       1260,
+       300
+      ],
+      [
+       1300,
+       300
+      ],
+      [
+       1300,
+       1500
+      ],
+      [
+       1260,
+       1500
+      ]
+     ],
+     "in": {
+      "t": 10.35,
+      "duur": 1.0,
+      "van": [
+       0,
+       0,
+       -420
+      ]
+     }
+    },
+    {
+     "id": "p_o",
+     "kleur": "wit",
+     "prio": 1,
+     "z0": 70,
+     "lengte": 40,
+     "poly": [
+      [
+       340,
+       300
+      ],
+      [
+       1260,
+       300
+      ],
+      [
+       1260,
+       340
+      ],
+      [
+       340,
+       340
+      ]
+     ],
+     "in": {
+      "t": 10.5,
+      "duur": 1.0,
+      "van": [
+       0,
+       0,
+       -420
+      ]
+     }
+    },
+    {
+     "id": "p_b",
+     "kleur": "wit",
+     "prio": 1,
+     "z0": 70,
+     "lengte": 40,
+     "poly": [
+      [
+       340,
+       1460
+      ],
+      [
+       1260,
+       1460
+      ],
+      [
+       1260,
+       1500
+      ],
+      [
+       340,
+       1500
+      ]
+     ],
+     "in": {
+      "t": 10.65,
+      "duur": 1.0,
+      "van": [
+       0,
+       0,
+       -420
+      ]
+     }
+    },
+    {
+     "id": "b_l",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       300,
+       300
+      ],
+      [
+       322,
+       300
+      ],
+      [
+       322,
+       1500
+      ],
+      [
+       300,
+       1500
+      ]
+     ],
+     "uit": {
+      "t": 3.4,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "b_r",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       1278,
+       300
+      ],
+      [
+       1300,
+       300
+      ],
+      [
+       1300,
+       1500
+      ],
+      [
+       1278,
+       1500
+      ]
+     ],
+     "uit": {
+      "t": 3.4499999999999997,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "b_o",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       322,
+       300
+      ],
+      [
+       1278,
+       300
+      ],
+      [
+       1278,
+       322
+      ],
+      [
+       322,
+       322
+      ]
+     ],
+     "uit": {
+      "t": 3.5,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "b_b",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       322,
+       1478
+      ],
+      [
+       1278,
+       1478
+      ],
+      [
+       1278,
+       1500
+      ],
+      [
+       322,
+       1500
+      ]
+     ],
+     "uit": {
+      "t": 3.55,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "c_l",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": -8,
+     "lengte": 8,
+     "poly": [
+      [
+       262,
+       262
+      ],
+      [
+       300,
+       262
+      ],
+      [
+       300,
+       1538
+      ],
+      [
+       262,
+       1538
+      ]
+     ],
+     "uit": {
+      "t": 3.6,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "c_r",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": -8,
+     "lengte": 8,
+     "poly": [
+      [
+       1300,
+       262
+      ],
+      [
+       1338,
+       262
+      ],
+      [
+       1338,
+       1538
+      ],
+      [
+       1300,
+       1538
+      ]
+     ],
+     "uit": {
+      "t": 3.65,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "c_o",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": -8,
+     "lengte": 8,
+     "poly": [
+      [
+       300,
+       262
+      ],
+      [
+       1300,
+       262
+      ],
+      [
+       1300,
+       300
+      ],
+      [
+       300,
+       300
+      ]
+     ],
+     "uit": {
+      "t": 3.7,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "c_b",
+     "kleur": [
+      196,
+      160,
+      118
+     ],
+     "prio": 2,
+     "z0": -8,
+     "lengte": 8,
+     "poly": [
+      [
+       300,
+       1500
+      ],
+      [
+       1300,
+       1500
+      ],
+      [
+       1300,
+       1538
+      ],
+      [
+       300,
+       1538
+      ]
+     ],
+     "uit": {
+      "t": 3.75,
+      "duur": 1.3,
+      "naar": [
+       0,
+       0,
+       -700
+      ]
+     }
+    },
+    {
+     "id": "a_l",
+     "kleur": [
+      248,
+      246,
+      240
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       300,
+       300
+      ],
+      [
+       318,
+       300
+      ],
+      [
+       318,
+       1500
+      ],
+      [
+       300,
+       1500
+      ]
+     ],
+     "in": {
+      "t": 13.0,
+      "duur": 0.9,
+      "van": [
+       0,
+       0,
+       -300
+      ]
+     }
+    },
+    {
+     "id": "a_r",
+     "kleur": [
+      248,
+      246,
+      240
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       1282,
+       300
+      ],
+      [
+       1300,
+       300
+      ],
+      [
+       1300,
+       1500
+      ],
+      [
+       1282,
+       1500
+      ]
+     ],
+     "in": {
+      "t": 13.12,
+      "duur": 0.9,
+      "van": [
+       0,
+       0,
+       -300
+      ]
+     }
+    },
+    {
+     "id": "a_o",
+     "kleur": [
+      248,
+      246,
+      240
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       318,
+       300
+      ],
+      [
+       1282,
+       300
+      ],
+      [
+       1282,
+       318
+      ],
+      [
+       318,
+       318
+      ]
+     ],
+     "in": {
+      "t": 13.24,
+      "duur": 0.9,
+      "van": [
+       0,
+       0,
+       -300
+      ]
+     }
+    },
+    {
+     "id": "a_b",
+     "kleur": [
+      248,
+      246,
+      240
+     ],
+     "prio": 2,
+     "z0": 0,
+     "lengte": 70,
+     "poly": [
+      [
+       318,
+       1482
+      ],
+      [
+       1282,
+       1482
+      ],
+      [
+       1282,
+       1500
+      ],
+      [
+       318,
+       1500
+      ]
+     ],
+     "in": {
+      "t": 13.36,
+      "duur": 0.9,
+      "van": [
+       0,
+       0,
+       -300
+      ]
+     }
+    },
+    {
+     "id": "s_l",
+     "kleur": [
+      205,
+      208,
+      206
+     ],
+     "prio": 3,
+     "z0": 62,
+     "lengte": 8,
+     "poly": [
+      [
+       318,
+       318
+      ],
+      [
+       326,
+       318
+      ],
+      [
+       326,
+       1482
+      ],
+      [
+       318,
+       1482
+      ]
+     ],
+     "in": {
+      "t": 14.0,
+      "duur": 0.6,
+      "van": [
+       0,
+       0,
+       -120
+      ]
+     }
+    },
+    {
+     "id": "s_r",
+     "kleur": [
+      205,
+      208,
+      206
+     ],
+     "prio": 3,
+     "z0": 62,
+     "lengte": 8,
+     "poly": [
+      [
+       1274,
+       318
+      ],
+      [
+       1282,
+       318
+      ],
+      [
+       1282,
+       1482
+      ],
+      [
+       1274,
+       1482
+      ]
+     ],
+     "in": {
+      "t": 14.0,
+      "duur": 0.6,
+      "van": [
+       0,
+       0,
+       -120
+      ]
+     }
+    },
+    {
+     "id": "s_o",
+     "kleur": [
+      205,
+      208,
+      206
+     ],
+     "prio": 3,
+     "z0": 62,
+     "lengte": 8,
+     "poly": [
+      [
+       326,
+       318
+      ],
+      [
+       1274,
+       318
+      ],
+      [
+       1274,
+       326
+      ],
+      [
+       326,
+       326
+      ]
+     ],
+     "in": {
+      "t": 14.0,
+      "duur": 0.6,
+      "van": [
+       0,
+       0,
+       -120
+      ]
+     }
+    },
+    {
+     "id": "s_b",
+     "kleur": [
+      205,
+      208,
+      206
+     ],
+     "prio": 3,
+     "z0": 62,
+     "lengte": 8,
+     "poly": [
+      [
+       326,
+       1474
+      ],
+      [
+       1274,
+       1474
+      ],
+      [
+       1274,
+       1482
+      ],
+      [
+       326,
+       1482
+      ]
+     ],
+     "in": {
+      "t": 14.0,
+      "duur": 0.6,
+      "van": [
+       0,
+       0,
+       -120
+      ]
+     }
+    }
+   ]
+  }
  },
  "sporen": [
-  {"obj": "muur", "van": 0.0, "tot": 16.2, "pos": [560, 1040], "yaw": [16, 24], "pitch": [9, 13], "uit": [0, 1300], "uit_duur": 0.7, "schaduw": 0.9, "schaduw_y": 430}
+  {
+   "obj": "muur",
+   "van": 0.0,
+   "tot": 16.2,
+   "pos": [
+    560,
+    1040
+   ],
+   "yaw": [
+    16,
+    24
+   ],
+   "pitch": [
+    9,
+    13
+   ],
+   "uit": [
+    0,
+    1300
+   ],
+   "uit_duur": 0.7,
+   "schaduw": 0.9,
+   "schaduw_y": 430
+  }
  ],
  "labels": [
-  {"van": 6.9, "tot": 16.0, "obj": "muur", "delen": ["k_l", "k_r", "k_o", "k_b"], "anker": [375, 1250, 70], "nr": "01", "tekst": "Nieuw raam op maat", "pos": [84, 640], "kant": "links"},
-  {"van": 9.8, "tot": 16.0, "obj": "muur", "anker": [292, 900, -4], "nr": "02", "tekst": "Bestaande dagopening", "sub": "blijft behouden", "pos": [84, 1300], "kant": "links"},
-  {"van": 10.5, "tot": 16.0, "obj": "muur", "delen": ["p_l", "p_r", "p_o", "p_b"], "anker": [1280, 1200, 70], "nr": "03", "tekst": "Inschuifprofielen", "sub": "de opening blijft dezelfde", "pos": [560, 640], "kant": "rechts"},
-  {"van": 13.0, "tot": 16.0, "obj": "muur", "anker": [1262, 700, 70], "nr": "04", "tekst": "Luchtdichte aansluiting", "pos": [560, 1300], "kant": "rechts"}
+  {
+   "van": 4.0,
+   "tot": 6.6,
+   "obj": "muur",
+   "delen": [
+    "b_l",
+    "b_r",
+    "b_o",
+    "b_b",
+    "c_l",
+    "c_r",
+    "c_o",
+    "c_b"
+   ],
+   "anker": [
+    290,
+    900,
+    -8
+   ],
+   "nr": "01",
+   "tekst": "Binnenbekleding",
+   "sub": "wordt afgebroken",
+   "pos": [
+    84,
+    1300
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 7.0,
+   "tot": 16.0,
+   "obj": "muur",
+   "delen": [
+    "k_l",
+    "k_r",
+    "k_o",
+    "k_b"
+   ],
+   "anker": [
+    375,
+    1250,
+    70
+   ],
+   "nr": "02",
+   "tekst": "Nieuw raam op maat",
+   "pos": [
+    84,
+    640
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 10.3,
+   "tot": 16.0,
+   "obj": "muur",
+   "delen": [
+    "p_l",
+    "p_r",
+    "p_o",
+    "p_b"
+   ],
+   "anker": [
+    1280,
+    1200,
+    90
+   ],
+   "nr": "03",
+   "tekst": "Inschuifprofielen",
+   "sub": "bestaande dagopening blijft",
+   "pos": [
+    560,
+    640
+   ],
+   "kant": "rechts"
+  },
+  {
+   "van": 13.3,
+   "tot": 16.0,
+   "obj": "muur",
+   "delen": [
+    "a_l",
+    "a_r",
+    "a_o",
+    "a_b"
+   ],
+   "anker": [
+    309,
+    700,
+    0
+   ],
+   "nr": "04",
+   "tekst": "Binnenafwerking",
+   "sub": "pleister en silicone",
+   "pos": [
+    84,
+    1300
+   ],
+   "kant": "links"
+  }
  ],
  "ondertitels": [
-  {"van": 1.0, "tot": 3.4, "tekst": "Bij renovatie werken wij vaak met inschuifprofielen."},
-  {"van": 3.5, "tot": 6.4, "tekst": "Eerst verwijdert ons team het oude schrijnwerk."},
-  {"van": 6.5, "tot": 9.5, "tekst": "Het nieuwe raam op maat komt in de bestaande opening."},
-  {"van": 9.6, "tot": 12.8, "tekst": "Inschuifprofielen behouden de bestaande dagopening."},
-  {"van": 12.9, "tot": 16.1, "tekst": "Zo hoeft uw binnenpleisterwerk meestal niet vervangen te worden."}
+  {
+   "van": 1.0,
+   "tot": 3.3,
+   "tekst": "Zo vervangen wij uw ramen bij renovatie."
+  },
+  {
+   "van": 3.4,
+   "tot": 6.6,
+   "tekst": "Eerst gaan het oude schrijnwerk en de binnenbekleding eruit."
+  },
+  {
+   "van": 6.7,
+   "tot": 9.6,
+   "tekst": "Het nieuwe raam op maat komt in de bestaande opening."
+  },
+  {
+   "van": 9.7,
+   "tot": 12.8,
+   "tekst": "Inschuifprofielen behouden de bestaande dagopening."
+  },
+  {
+   "van": 12.9,
+   "tot": 16.1,
+   "tekst": "Daarna werken wij alles netjes af: binnen met pleister en silicone."
+  }
  ],
  "kaarten": [
-  {"van": 16.4, "tot": 21.5, "soort": "vergelijk", "y": 650,
-   "kolommen": [{"titel": "Zo gaat het bij renovatie", "punten": ["Gratis opmeting: wij meten alles zelf op", "Ons team verwijdert het oude schrijnwerk", "Nieuw raam met luchtdichte aansluiting", "Afwerking binnen en buiten", "Plaatsing doorgaans in 1 tot 3 dagen"]}],
-   "onder": "Benieuwd wat dat bij u geeft? Vraag uw gratis opmeting aan."}
+  {
+   "van": 16.4,
+   "tot": 21.5,
+   "soort": "vergelijk",
+   "y": 650,
+   "kolommen": [
+    {
+     "titel": "Zo gaat het bij renovatie",
+     "punten": [
+      "Gratis opmeting: wij meten alles zelf op",
+      "Oud schrijnwerk en binnenbekleding eruit",
+      "Nieuw raam met luchtdichte aansluiting",
+      "Binnenafwerking: pleister en silicone",
+      "Buitenafwerking: voegen en dorpels"
+     ]
+    }
+   ],
+   "onder": "Plaatsing doorgaans in 1 tot 3 dagen. Vraag uw gratis opmeting aan."
+  }
  ]
 }
