@@ -1,0 +1,709 @@
+{
+ "reeks": "WAT ZIT ERIN?  ·  03",
+ "hook": [
+  "Dubbel of",
+  "*driedubbel* glas?"
+ ],
+ "duur": 21.0,
+ "muziek": "auto",
+ "objecten": {
+  "dubbel": {
+   "schaal": 7.8,
+   "lengte": 50,
+   "delen": [
+    {
+     "id": "p1",
+     "kleur": "glas",
+     "poly": [
+      [
+       0,
+       -5
+      ],
+      [
+       4,
+       -5
+      ],
+      [
+       4,
+       72
+      ],
+      [
+       0,
+       72
+      ]
+     ],
+     "in": {
+      "t": 0.0,
+      "duur": 0.9,
+      "van": [
+       -30,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "kleur": "glas",
+     "poly": [
+      [
+       20,
+       -5
+      ],
+      [
+       24,
+       -5
+      ],
+      [
+       24,
+       72
+      ],
+      [
+       20,
+       72
+      ]
+     ],
+     "in": {
+      "t": 0.15,
+      "duur": 0.9,
+      "van": [
+       30,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "afst",
+     "kleur": "afstandhouder",
+     "prio": 1,
+     "poly": [
+      [
+       4,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       7
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "in": {
+      "t": 0.5,
+      "duur": 0.8,
+      "van": [
+       0,
+       0,
+       -160
+      ]
+     }
+    },
+    {
+     "id": "kit",
+     "kleur": "kit",
+     "poly": [
+      [
+       4,
+       -5
+      ],
+      [
+       20,
+       -5
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "in": {
+      "t": 0.6,
+      "duur": 0.8,
+      "van": [
+       0,
+       0,
+       -160
+      ]
+     }
+    },
+    {
+     "id": "coat",
+     "kleur": [
+      140,
+      206,
+      158
+     ],
+     "prio": 1,
+     "poly": [
+      [
+       4,
+       7
+      ],
+      [
+       4.7,
+       7
+      ],
+      [
+       4.7,
+       72
+      ],
+      [
+       4,
+       72
+      ]
+     ],
+     "in": {
+      "t": 0.9,
+      "duur": 0.8,
+      "van": [
+       0,
+       60,
+       0
+      ]
+     }
+    }
+   ],
+   "deeltjes": [
+    {
+     "regio": [
+      6,
+      9,
+      18.5,
+      70
+     ],
+     "n": 34,
+     "van": 1.2,
+     "tot": 999
+    }
+   ]
+  },
+  "driedubbel": {
+   "schaal": 7.8,
+   "lengte": 50,
+   "delen": [
+    {
+     "id": "q1",
+     "kleur": "glas",
+     "poly": [
+      [
+       0,
+       -5
+      ],
+      [
+       4,
+       -5
+      ],
+      [
+       4,
+       72
+      ],
+      [
+       0,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "q2",
+     "kleur": "glas",
+     "poly": [
+      [
+       16,
+       -5
+      ],
+      [
+       20,
+       -5
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       16,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "q3",
+     "kleur": "glas",
+     "poly": [
+      [
+       32,
+       -5
+      ],
+      [
+       36,
+       -5
+      ],
+      [
+       36,
+       72
+      ],
+      [
+       32,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "a1",
+     "kleur": "afstandhouder",
+     "prio": 1,
+     "poly": [
+      [
+       4,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       7
+      ],
+      [
+       4,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "a2",
+     "kleur": "afstandhouder",
+     "prio": 1,
+     "poly": [
+      [
+       20,
+       0
+      ],
+      [
+       32,
+       0
+      ],
+      [
+       32,
+       7
+      ],
+      [
+       20,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "k1",
+     "kleur": "kit",
+     "poly": [
+      [
+       4,
+       -5
+      ],
+      [
+       16,
+       -5
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "k2",
+     "kleur": "kit",
+     "poly": [
+      [
+       20,
+       -5
+      ],
+      [
+       32,
+       -5
+      ],
+      [
+       32,
+       0
+      ],
+      [
+       20,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "c1",
+     "kleur": [
+      140,
+      206,
+      158
+     ],
+     "prio": 1,
+     "poly": [
+      [
+       4,
+       7
+      ],
+      [
+       4.7,
+       7
+      ],
+      [
+       4.7,
+       72
+      ],
+      [
+       4,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "c2",
+     "kleur": [
+      140,
+      206,
+      158
+     ],
+     "prio": 1,
+     "poly": [
+      [
+       20,
+       7
+      ],
+      [
+       20.7,
+       7
+      ],
+      [
+       20.7,
+       72
+      ],
+      [
+       20,
+       72
+      ]
+     ]
+    }
+   ],
+   "deeltjes": [
+    {
+     "regio": [
+      6,
+      9,
+      15,
+      70
+     ],
+     "n": 22
+    },
+    {
+     "regio": [
+      22,
+      9,
+      31,
+      70
+     ],
+     "n": 22
+    }
+   ]
+  }
+ },
+ "sporen": [
+  {
+   "obj": "dubbel",
+   "van": 0.0,
+   "tot": 10.7,
+   "pos": [
+    660,
+    1040
+   ],
+   "yaw": [
+    24,
+    32
+   ],
+   "pitch": [
+    13,
+    17
+   ],
+   "uit": [
+    -340,
+    0
+   ],
+   "uit_duur": 1.0,
+   "uit_zoom": 0.72,
+   "schaduw_y": 400
+  },
+  {
+   "obj": "dubbel",
+   "van": 10.7,
+   "tot": 15.8,
+   "pos": [
+    320,
+    1040
+   ],
+   "zoom": [
+    0.72,
+    0.72
+   ],
+   "yaw": [
+    32,
+    34
+   ],
+   "pitch": [
+    17,
+    18
+   ],
+   "uit": [
+    0,
+    1300
+   ],
+   "uit_duur": 0.7,
+   "schaduw_y": 400
+  },
+  {
+   "obj": "driedubbel",
+   "van": 10.2,
+   "tot": 15.8,
+   "pos": [
+    750,
+    1040
+   ],
+   "zoom": [
+    0.72,
+    0.72
+   ],
+   "yaw": [
+    32,
+    34
+   ],
+   "pitch": [
+    17,
+    18
+   ],
+   "in": [
+    700,
+    0
+   ],
+   "in_duur": 1.0,
+   "uit": [
+    0,
+    1300
+   ],
+   "uit_duur": 0.7,
+   "schaduw_y": 400
+  }
+ ],
+ "labels": [
+  {
+   "van": 3.0,
+   "tot": 10.2,
+   "obj": "dubbel",
+   "delen": [
+    "p1",
+    "p2"
+   ],
+   "anker": [
+    22,
+    52
+   ],
+   "nr": "01",
+   "tekst": "Glasblad",
+   "sub": "4 mm dik",
+   "pos": [
+    84,
+    640
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 4.2,
+   "tot": 10.2,
+   "obj": "dubbel",
+   "anker": [
+    12,
+    44
+   ],
+   "nr": "02",
+   "tekst": "Spouw met edelgas",
+   "sub": "isoleert beter dan lucht",
+   "pos": [
+    84,
+    770
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 5.4,
+   "tot": 10.2,
+   "obj": "dubbel",
+   "delen": [
+    "coat"
+   ],
+   "anker": [
+    4.35,
+    28
+   ],
+   "nr": "03",
+   "tekst": "Onzichtbare coating",
+   "sub": "kaatst warmte terug naar binnen",
+   "pos": [
+    84,
+    900
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 6.8,
+   "tot": 10.2,
+   "obj": "dubbel",
+   "delen": [
+    "afst"
+   ],
+   "anker": [
+    12,
+    3.5
+   ],
+   "nr": "04",
+   "tekst": "Warme afstandhouder",
+   "sub": "bij ons standaard zwart",
+   "pos": [
+    84,
+    1030
+   ],
+   "kant": "links"
+  }
+ ],
+ "tekstjes": [
+  {
+   "van": 2.0,
+   "tot": 10.2,
+   "obj": "dubbel",
+   "anker": [
+    2,
+    -12
+   ],
+   "tekst": "BINNEN"
+  },
+  {
+   "van": 2.0,
+   "tot": 10.2,
+   "obj": "dubbel",
+   "anker": [
+    22,
+    -12
+   ],
+   "tekst": "BUITEN"
+  },
+  {
+   "van": 11.0,
+   "tot": 15.6,
+   "obj": "dubbel",
+   "anker": [
+    12,
+    72,
+    50
+   ],
+   "tekst": "DUBBEL",
+   "groot": true
+  },
+  {
+   "van": 11.2,
+   "tot": 15.6,
+   "obj": "driedubbel",
+   "anker": [
+    18,
+    72,
+    50
+   ],
+   "tekst": "DRIEDUBBEL",
+   "groot": true
+  }
+ ],
+ "ondertitels": [
+  {
+   "van": 1.0,
+   "tot": 2.9,
+   "tekst": "Het verschil zit tussen de glasbladen."
+  },
+  {
+   "van": 3.0,
+   "tot": 6.6,
+   "tekst": "Twee glasbladen, een spouw met edelgas en een onzichtbare coating."
+  },
+  {
+   "van": 6.7,
+   "tot": 10.3,
+   "tekst": "Een warme afstandhouder houdt de rand van het glas warmer."
+  },
+  {
+   "van": 10.8,
+   "tot": 13.2,
+   "tekst": "Driedubbel: drie glasbladen en twee spouwen."
+  },
+  {
+   "van": 13.3,
+   "tot": 15.8,
+   "tekst": "Dat isoleert beter, maar het glas is ook zwaarder."
+  }
+ ],
+ "kaarten": [
+  {
+   "van": 16.0,
+   "tot": 21.0,
+   "soort": "balken",
+   "y": 680,
+   "groepen": [
+    {
+     "titel": "Warmteverlies van het glas",
+     "uitleg": "Ug-waarde in W/m²K: hoe lager, hoe beter",
+     "rijen": [
+      {
+       "naam": "Dubbel",
+       "waarde": 1.0,
+       "tekst": "1,0"
+      },
+      {
+       "naam": "Driedubbel",
+       "waarde": 0.6,
+       "tekst": "0,6",
+       "accent": true
+      }
+     ]
+    },
+    {
+     "titel": "Gewicht van het glas",
+     "uitleg": "per m², met glasbladen van 4 mm",
+     "rijen": [
+      {
+       "naam": "Dubbel",
+       "waarde": 20,
+       "tekst": "± 20 kg"
+      },
+      {
+       "naam": "Driedubbel",
+       "waarde": 30,
+       "tekst": "± 30 kg"
+      }
+     ]
+    }
+   ],
+   "onder": "Wat loont bij u? Dat bekijken wij per raam, bij de gratis opmeting."
+  }
+ ]
+}
