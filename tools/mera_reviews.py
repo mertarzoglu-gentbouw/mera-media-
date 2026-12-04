@@ -3,6 +3,7 @@
   python3 tools/mera_reviews.py reel spec.json uit.mp4              video met outro en Mera-muziek
   python3 tools/mera_reviews.py controle spec.json controle.jpg 2,6,10   losse controlebeelden van de video
   python3 tools/mera_reviews.py carrousel spec.json uit-prefix       beelden uit-prefix-1.jpg, -2.jpg, ...
+  python3 tools/mera_reviews.py story spec.json uit.jpg              story (1080x1920) met één review: spec["story"]
 
 Alleen echte reviews, letterlijk overgenomen (inkorten mag met …), met voornaam en eerste letter van de familienaam.
 Geen foto's van reviewers, geen adressen, geen prijzen. Logo altijd het originele bestand.
@@ -14,6 +15,7 @@ spec.json:
  "reviews": [{"naam": "Karouma S.", "tekst": "..."}],          video: 3 tot 5 reviews
  "carrousel": [{"naam": "Pieter D.", "tekst": "..."}],          carrousel: 3 tot 6 reviews
  "slot": ["Bedankt aan al onze klanten.", "Ook uw ramen en deuren in goede handen?"],
+ "story": {"naam": "Salah B.", "tekst": "...", "label": "NIEUWE REVIEW"},   story: één review
  "muziek": "auto"}
 """
 import json, math, os, subprocess, sys, tempfile, shutil
@@ -295,6 +297,32 @@ def carrousel(spec, prefix):
     print("\n".join(uit))
 
 
+# ---------- story ----------
+
+def story(spec, uit):
+    W, H = 1080, 1920
+    r = spec["story"]
+    im = achtergrond(W, H, 1000); d = ImageDraw.Draw(im)
+    im.alpha_composite(mm.logo(360), (84, 120))
+    mr.draw_tracked(d, 84, 318, r.get("label", "NIEUWE REVIEW"), mm.f(30, 700), LG + (255,), 6)
+    d.rectangle([84, 362, 154, 365], fill=LG)
+    ster = ster_beeld(40); x = 84
+    for _ in range(5):
+        im.alpha_composite(ster, (x, 400)); x += ster.width + 14
+    d.text((x + 16, 404), "op Google", font=mm.f(44, 600), fill=GRIJS)
+    kaart = citaat_laag(W - 168, r, W - 168, spec.get("story_grootte", 62), ster_beeld(20))
+    boven, onder = 520, 1420
+    y = boven + max(0, (onder - boven - kaart.height) / 2)
+    im.alpha_composite(kaart, (84, int(y)))
+    d.line([(84, 1470), (W - 84, 1470)], fill=LIJN, width=2)
+    d.text((84, 1500), "Dank u wel voor uw vertrouwen!", font=mm.f(44, 700), fill=WIT)
+    d.text((84, 1566), "Gratis opmeting aan huis", font=mm.f(36, 600), fill=GRIJS)
+    t = "mera-rd.be"; ft = mm.f(36, 700)
+    d.text((W - 84 - d.textlength(t, font=ft), 1566), t, font=ft, fill=LG)
+    im.convert("RGB").save(uit, quality=92)
+    print(uit)
+
+
 if __name__ == "__main__":
     cmd, specpad, uit = sys.argv[1], sys.argv[2], sys.argv[3]
     spec = json.load(open(specpad, encoding="utf-8"))
@@ -304,5 +332,7 @@ if __name__ == "__main__":
         controle(spec, uit, [float(x) for x in sys.argv[4].split(",")])
     elif cmd == "carrousel":
         carrousel(spec, uit)
+    elif cmd == "story":
+        story(spec, uit)
     else:
         raise SystemExit(__doc__)
