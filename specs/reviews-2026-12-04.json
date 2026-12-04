@@ -1,0 +1,20 @@
+{
+ "reeks": "WAT KLANTEN ZEGGEN",
+ "hook": ["48 reviews.", "*Allemaal 5 sterren.*"],
+ "score": "5,0",
+ "aantal": 48,
+ "reviews": [
+  {"naam": "Karouma S.", "tekst": "Ze hebben onze visie perfect gerealiseerd en ons tijdens het hele proces goed begeleid met deskundig advies en handige tips."},
+  {"naam": "Geert D.", "tekst": "Heel goede afwerking van de ramen en deuren, snelle afhandeling van de plaatsing. Er wordt zeer proper gewerkt."},
+  {"naam": "Roland B.", "tekst": "Vanaf het eerste contact verliep alles heel vlot en professioneel. De afspraken werden netjes nagekomen en er werd goed meegedacht over onze wensen."},
+  {"naam": "Bart C.", "tekst": "Snelle offerte en plaatsing. Vlotte communicatie. Heel tevreden."}
+ ],
+ "carrousel": [
+  {"naam": "Pieter D.", "tekst": "Alles verliep perfect van de offerte, de opmeting, wijzigingen tot de snelle plaatsing."},
+  {"naam": "Jade O.", "tekst": "Erg tevreden! Ze zijn goed bereikbaar en transparant in hun communicatie. De werken zijn uitgevoerd zoals vooraf afgesproken."},
+  {"naam": "Gregory P.", "tekst": "Prima service! Leuk contact, vriendelijke en gekwalificeerde werkmannen. Komt afspraken na, een aanrader!"},
+  {"naam": "Ann V.", "tekst": "Alles verliep vlot, afspraken perfect nageleefd en zeer tevreden met onze ramen."}
+ ],
+ "slot": ["Bedankt aan al onze klanten.", "Ook uw ramen en deuren in goede handen? Vraag uw gratis opmeting aan."],
+ "muziek": "auto"
+}
