@@ -168,8 +168,9 @@ def foto(spec, uit):
     im.paste(zwart, (0, 0), grad.resize((W, 380)))
     heeft_tekst = bool(spec.get("titel") or spec.get("sub"))
     if heeft_tekst:
-        g2 = Image.new("L", (1, 420)); g2.putdata([int(185 * (i / 419) ** 1.4) for i in range(420)])
-        im.paste(Image.new("RGB", (W, 420), (10, 11, 10)), (0, H - 420), g2.resize((W, 420)))
+        gh = 820 if spec.get("formaat") == "story" else 420  # story: tekst staat hoger (boven de Instagram-knoppen)
+        g2 = Image.new("L", (1, gh)); g2.putdata([int((215 if gh > 420 else 185) * (i / (gh - 1)) ** (0.9 if gh > 420 else 1.4)) for i in range(gh)])
+        im.paste(Image.new("RGB", (W, gh), (10, 11, 10)), (0, H - gh), g2.resize((W, gh)))
     lg = logo(300); im.paste(lg, (x, 64), lg)
     d = ImageDraw.Draw(im)
     if heeft_tekst:
