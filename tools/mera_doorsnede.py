@@ -16,7 +16,8 @@ spec.json (zie specs/doorsnede-*.json voor volledige voorbeelden):
      {"id": "kader", "kleur": "pvc", "poly": [[x,y],...], "gaten": [[[x,y],...]], "prio": 0,
       "in": {"t": 0.2, "duur": 0.9, "van": [0, -80, 0]},          optioneel: invliegen
       "uit": {"t": 9.4, "duur": 0.8, "naar": [0, 120, 0]}}],       optioneel: wegvliegen
-     "deeltjes": [{"regio": [x0,y0,x1,y1], "n": 40, "van": 3, "tot": 12}]}},   optioneel: gas
+     "deeltjes": [{"regio": [x0,y0,x1,y1], "n": 40, "van": 3, "tot": 12}]}},   optioneel: gas of water
+                 (extra: "as": "x"|"y", "richting": 1|-1 (bv. -1 = vallend water), "snelheid": factor)
  "sporen": [{"obj": "pvc", "van": 0, "tot": 10.2, "pos": [560, 1040], "yaw": [-34, -26], "pitch": [16, 20],
              "in": [0, 0], "uit": [-1100, 0]}],    in/uit: schermverschuiving bij binnenkomen/weggaan (0,0 = geen)
  "labels": [{"van": 3.3, "tot": 9.4, "obj": "pvc", "delen": ["kader"], "anker": [x, y], "nr": "01",
@@ -162,7 +163,8 @@ class Obj:
         for dl in s.get("deeltjes", []):
             x0, y0, x1, y1 = dl["regio"]; n = dl.get("n", 40)
             self.deeltjes.append({"x": rng.uniform(x0, x1, n), "y": rng.uniform(y0, y1, n), "r": rng.uniform(0.5, 1.0, n),
-                                  "v": rng.uniform(1.5, 4.0, n), "regio": dl["regio"], "van": dl.get("van", 0),
+                                  "v": rng.uniform(1.5, 4.0, n) * dl.get("snelheid", 1.0) * dl.get("richting", 1),
+                                  "as": dl.get("as", "y"), "regio": dl["regio"], "van": dl.get("van", 0),
                                   "tot": dl.get("tot", 999)})
 
 
@@ -428,8 +430,11 @@ class Video:
                 if a <= 0:
                     continue
                 x0, y0, x1, y1 = dl["regio"]
-                ys = y0 + ((dl["y"] - y0 + dl["v"] * t) % (y1 - y0))
-                P = np.column_stack([dl["x"], ys, np.full(len(ys), -0.3)]) - o.centrum
+                if dl["as"] == "x":
+                    xs = x0 + ((dl["x"] - x0 + dl["v"] * t) % (x1 - x0)); ys = dl["y"]
+                else:
+                    xs = dl["x"]; ys = y0 + ((dl["y"] - y0 + dl["v"] * t) % (y1 - y0))
+                P = np.column_stack([xs, ys, np.full(len(ys), -0.3)]) - o.centrum
                 p2, _ = projecteer(P, R, o.schaal, pos)
                 for (px, py), r in zip(p2, dl["r"]):
                     rr = (2.2 + 2.6 * r) * SS * z
