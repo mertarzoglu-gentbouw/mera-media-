@@ -274,10 +274,12 @@ def voet(d, t):
     d.text((W - x - d.textlength(tk, font=F_VOET2), y + 30), tk, font=F_VOET2, fill=mix(BG, LG, a))
 
 
-def frame(t, tekst_t=None):
+def frame(t, tekst_t=None, zonder_chips=False):
     im = BG_IM.copy()
     im.paste(LOGO, (84, 120), LOGO)
     s = toestand(t)
+    if zonder_chips:  # cover: de chips GEVEL/RAAM mogen de haak niet raken (feedback Mert 09/12)
+        s["chips"] = 0
     tek = tekening(t, s)
     im.paste(tek, (0, LY0), tek)
     d = ImageDraw.Draw(im)
@@ -287,7 +289,7 @@ def frame(t, tekst_t=None):
 
 
 def cover():
-    return frame(5.5, tekst_t=1.9)
+    return frame(5.5, tekst_t=1.9, zonder_chips=True)
 
 
 def controle(uit, tijden):
