@@ -1,0 +1,241 @@
+{
+ "naam": "Meta Ads C mix",
+ "bron": "src/Mera.mp4",
+ "haak": [
+  "Oude ramen?",
+  "Tocht in huis?"
+ ],
+ "balk": {
+  "9x16": 1257,
+  "4x5": 1100
+ },
+ "vignet": true,
+ "scenes": [
+  {
+   "tekst": null,
+   "clips": [
+    {
+     "start": 10.97,
+     "einde": 12.07,
+     "cx": [
+      0.45,
+      0.4
+     ]
+    },
+    {
+     "start": 12.07,
+     "einde": 13.1,
+     "cx": [
+      0.42,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Nieuwe ramen en deuren",
+    "op maat, in PVC en aluminium"
+   ],
+   "clips": [
+    {
+     "start": 18.43,
+     "einde": 19.97,
+     "cx": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "bron": "src/waarom.mp4",
+     "start": 6.298,
+     "einde": 7.633,
+     "y0": [
+      0,
+      157
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Meer dan 20 jaar ervaring"
+   ],
+   "clips": [
+    {
+     "bron": "src/werk1.mp4",
+     "start": 5.297,
+     "einde": 6.34,
+     "y0": [
+      0,
+      157
+     ],
+     "eenheden": 0.75,
+     "marge": 0.03
+    },
+    {
+     "bron": "src/werk1.mp4",
+     "start": 7.257,
+     "einde": 8.2,
+     "y0": [
+      0,
+      157
+     ],
+     "eenheden": 0.75,
+     "marge": 0.03
+    },
+    {
+     "start": 28.47,
+     "einde": 29.5,
+     "cx": [
+      0.55,
+      0.6
+     ],
+     "eenheden": 0.5
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Eigen plaatsingsteam,",
+    "geen onderaannemers"
+   ],
+   "clips": [
+    {
+     "bron": "src/waarom.mp4",
+     "start": 1.668,
+     "einde": 2.252,
+     "y0": [
+      0,
+      157
+     ],
+     "eenheden": 0.45,
+     "marge": 0.02
+    },
+    {
+     "bron": "src/waarom.mp4",
+     "start": 5.631,
+     "einde": 6.298,
+     "y0": [
+      0,
+      157
+     ],
+     "eenheden": 0.55,
+     "marge": 0.02
+    },
+    {
+     "start": 55.97,
+     "einde": 56.93,
+     "cx": [
+      0.36,
+      0.45
+     ],
+     "zoom": [
+      1.16,
+      1.0
+     ],
+     "cy": [
+      1.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "10 jaar garantie",
+    "op de plaatsing"
+   ],
+   "clips": [
+    {
+     "start": 80.87,
+     "einde": 81.9,
+     "cx": [
+      0.52,
+      0.52
+     ]
+    },
+    {
+     "bron": "src/werk1.mp4",
+     "start": 6.34,
+     "einde": 7.257,
+     "y0": [
+      0,
+      157
+     ],
+     "eenheden": 0.5
+    },
+    {
+     "start": 47.63,
+     "einde": 49.07,
+     "cx": [
+      0.45,
+      0.45
+     ],
+     "eenheden": 0.5
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Hulp bij Mijn VerbouwPremie",
+    "en EPB-documenten"
+   ],
+   "clips": [
+    {
+     "bron": "src/waarom.mp4",
+     "start": 13.138,
+     "einde": 14.097,
+     "y0": [
+      0,
+      157
+     ],
+     "eenheden": 0.5
+    },
+    {
+     "start": 84.23,
+     "einde": 85.3,
+     "cx": [
+      0.6,
+      0.6
+     ],
+     "eenheden": 0.5
+    },
+    {
+     "bron": "src/waarom.mp4",
+     "start": 14.097,
+     "einde": 15.516,
+     "y0": [
+      0,
+      157
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Gratis opmeting aan huis,",
+    "zonder verplichtingen"
+   ],
+   "clips": [
+    {
+     "bron": "src/werk1.mp4",
+     "start": 11.136,
+     "einde": 12.763,
+     "y0": [
+      0,
+      157
+     ]
+    },
+    {
+     "foto": "src/fotos/woning-voordeur-poort.jpg",
+     "focus": [
+      0.55,
+      0.52
+     ],
+     "beweging": "in"
+    }
+   ]
+  }
+ ]
+}

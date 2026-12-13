@@ -39,6 +39,7 @@ LAYOUT = {"9x16": {"logo_y": 290, "logo_w": 200, "haak_cy": 830, "tekst_cy": 114
           "4x5": {"logo_y": 62, "logo_w": 186, "haak_cy": 610, "tekst_cy": 1128, "logo_eind": 500}}
 TUSSEN = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p"]
 KLEUR_VIDEO = "eq=contrast=1.05:saturation=0.97,unsharp=5:5:0.3:5:5:0"
+KLEUR_FOTO = "eq=contrast=1.06:saturation=0.9,unsharp=5:5:0.3:5:5:0"
 EIND = 3.0      # duur van het eindbeeld
 XE = 0.5        # overvloeier naar het eindbeeld
 XF = 0.6        # overvloeier tussen foto's
@@ -83,15 +84,15 @@ def tekstgrootte(alle_regels, W):
     return size
 
 
-def tekst_png(regels, W, size, pad):
+def tekst_png(regels, W, size, pad, bh=400, band=True):
     """Ondertitel: eerste regel vet en wit, tweede regel lichter; dunne groene lijn erboven; zachte donkere band."""
-    bh = 400
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
-    bg = Image.new("RGBA", (W, bh), (0, 0, 0, 255)); bg.putalpha(mr.zachte_band(bh, 175)); im.alpha_composite(bg)
+    if band:
+        bg = Image.new("RGBA", (W, bh), (0, 0, 0, 255)); bg.putalpha(mr.zachte_band(bh, 175)); im.alpha_composite(bg)
     laag = Image.new("RGBA", (W, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(laag)
     lh = int(size * 1.3)
-    y = (bh - lh * len(regels)) // 2 + 8
-    d.rectangle([(W - 72) // 2, y - 26, (W + 72) // 2, y - 23], fill=mr.ACCENT + (255,))
+    y = (bh - lh * len(regels)) // 2 + (8 if band else 12)
+    d.rectangle([(W - 72) // 2, y - (26 if band else 20), (W + 72) // 2, y - (23 if band else 17)], fill=mr.ACCENT + (255,))
     for k, r in enumerate(regels):
         ft = mr.font(size, 700 if k == 0 else 500)
         w = d.textlength(r, font=ft)
@@ -190,27 +191,34 @@ def eindbeeld_mp4(W, H, lay, pad):
 # ---------- beeld ----------
 
 def clip_seg(bron, c, fi, W, H, n, pad):
-    """Fragment uit de bronvideo: uitsnede, licht vertraagd tot op de tel (met zachte tussenbeelden), geen harde sprongen."""
+    """Fragment uit een bronvideo: uitsnede, op de tel gebracht (licht vertraagd met zachte tussenbeelden waar nodig)."""
     info = mr.probe(bron)
     iw, ih = info["w"], info["h"]
-    cw = int(round(ih * W / H / 2)) * 2
-    a, b = float(c["start"]) + 0.04, float(c["einde"]) - 0.04
+    marge = float(c.get("marge", 0.04))
+    a, b = float(c["start"]) + marge, float(c["einde"]) - marge
     beschikbaar = b - a
     nodig = n / FPS
     k = max(1.0, nodig / beschikbaar * 1.03)
-    cx = c["cx"][fi]
-    cxa, cxb = (cx if isinstance(cx, (list, tuple)) else (cx, cx))
-    xa = min(max(0, cxa * iw - cw / 2), iw - cw); xb = min(max(0, cxb * iw - cw / 2), iw - cw)
-    xexpr = f"{xa:.1f}" if abs(xa - xb) < 1 else f"{xa:.1f}+({xb - xa:.1f})*t/{beschikbaar:.3f}"
+    if iw / ih > W / H + 1e-3:                    # liggende bron: uitsnede in de breedte, cx kiest het midden
+        cw, ch = int(round(ih * W / H / 2)) * 2, ih
+        cx = c.get("cx", [0.5, 0.5])[fi]
+        cxa, cxb = (cx if isinstance(cx, (list, tuple)) else (cx, cx))
+        xa = min(max(0, cxa * iw - cw / 2), iw - cw); xb = min(max(0, cxb * iw - cw / 2), iw - cw)
+        xexpr = f"{xa:.1f}" if abs(xa - xb) < 1 else f"{xa:.1f}+({xb - xa:.1f})*t/{beschikbaar:.3f}"
+        snij = f"crop={cw}:{ch}:'{xexpr}':0"
+    else:                                         # staande bron: volle breedte, y0 kiest de bovenrand
+        cw, ch = iw, min(ih, int(round(iw * H / W / 2)) * 2)
+        y0 = c.get("y0"); y0 = y0[fi] if isinstance(y0, (list, tuple)) else y0
+        y0 = (ih - ch) // 2 if y0 is None else min(max(0, int(y0)), ih - ch)
+        snij = f"crop={cw}:{ch}:0:{y0}"
     z = c.get("zoom", 1.0); z = z[fi] if isinstance(z, (list, tuple)) else z
     cy = c.get("cy", 0.5); cy = cy[fi] if isinstance(cy, (list, tuple)) else cy
     if z > 1.001:                                 # licht inzoomen om het onderwerp boven de ondertitel te houden
         Wz, Hz = int(round(W * z / 2)) * 2, int(round(H * z / 2)) * 2
-        vf = (f"crop={cw}:{ih}:'{xexpr}':0,scale={Wz}:{Hz}:flags=lanczos,"
-              f"crop={W}:{H}:{(Wz - W) // 2}:{int((Hz - H) * cy)}")
+        vf = f"{snij},scale={Wz}:{Hz}:flags=lanczos,crop={W}:{H}:{(Wz - W) // 2}:{int((Hz - H) * cy)}"
     else:
-        vf = f"crop={cw}:{ih}:'{xexpr}':0,scale={W}:{H}:flags=lanczos"
-    if k > 1.001:
+        vf = f"{snij},scale={W}:{H}:flags=lanczos"
+    if k > 1.001 or abs(info["fps"] - FPS) > 0.5:
         vf += f",setpts=PTS*{k:.4f},framerate=fps={FPS}:interp_start=0:interp_end=255:scene=100"
     vf += f",{KLEUR_VIDEO},setsar=1,format=yuv420p"
     tmp = pad + ".tmp.mp4"
@@ -273,7 +281,7 @@ def maak_formaat(spec, base, fmt, uit):
     # beeldgrenzen op de tel
     eenheden = []
     for sc in scenes:
-        eenheden += [1] * len(sc["clips"]) if sc.get("clips") else [2]
+        eenheden += [float(c.get("eenheden", 1)) for c in sc["clips"]] if sc.get("clips") else [2]
     grenzen = [0]
     for e in eenheden:
         grenzen.append(grenzen[-1] + e)
@@ -290,7 +298,7 @@ def maak_formaat(spec, base, fmt, uit):
             pad = os.path.join(tmp, f"seg{idx:02d}.mp4")
             if "start" in c:
                 if not os.path.exists(pad):
-                    clip_seg(bron, c, fi, W, H, n, pad)
+                    clip_seg(os.path.join(base, c["bron"]) if c.get("bron") else bron, c, fi, W, H, n, pad)
             elif not os.path.exists(pad):
                 if "still" in c:
                     png = os.path.join(tmp, f"still{idx}.png")
@@ -303,7 +311,7 @@ def maak_formaat(spec, base, fmt, uit):
                     f_ = c.get("focus", 0.5); cx = f_[fi] if isinstance(f_, (list, tuple)) else f_
                     cy = c.get("hoogte", 0.5); cy = cy[fi] if isinstance(cy, (list, tuple)) else cy
                     z0, z1, pan = BEWEGING[c.get("beweging") or list(BEWEGING)[idx % 5]]
-                    vf = f"format=yuv420p,{mr.GRADE},setsar=1"
+                    vf = f"format=yuv420p,{mr.GRADE if foto_modus else KLEUR_FOTO},setsar=1"
                 pijp(duw(img, cx, cy, W, H, n, z0, z1, pan), W, H, vf, pad)
             segs.append(pad); idx += 1
     scene_start.append(F[-1])
@@ -332,6 +340,27 @@ def maak_formaat(spec, base, fmt, uit):
     ni += 1; cur = "b1"
     alle = [sc["tekst"] for sc in scenes if sc.get("tekst")]
     size = tekstgrootte(alle, W)
+    balk = spec.get("balk")
+    if balk:
+        # matglazen balk: wazige, donkere strook met zachte randen; dekt ook tekst af die al in de bronvideo staat
+        size = min(size, 54)
+        vol, veer = 190, 46
+        bbh = vol + 2 * veer; by = int(balk[fmt]) - bbh // 2
+        kol = Image.new("L", (1, bbh))
+        for yy in range(bbh):
+            kol.putpixel((0, yy), int(255 * mr.smooth(min(1.0, yy / veer, (bbh - 1 - yy) / veer))))
+        mk = os.path.join(tmp, "balk_masker.png"); kol.resize((W, bbh)).save(mk)
+        pl = os.path.join(tmp, "balk_plaat.png")
+        plaat = Image.new("RGBA", (W, bbh), (6, 8, 7, 255)); plaat.putalpha(kol.resize((W, bbh)).point(lambda v: int(v * 0.66))); plaat.save(pl)
+        S1 = next(scene_start[i] for i, sc in enumerate(scenes) if sc.get("tekst")) / FPS
+        ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{Tb + 1:.3f}", "-i", mk,
+                "-loop", "1", "-framerate", str(FPS), "-t", f"{Tb + 1:.3f}", "-i", pl]
+        fc += (f"[{cur}]split[m0][m1];[m1]crop={W}:{bbh}:0:{by},gblur=sigma=26:steps=2[bl];[{ni}:v]format=gray[mk];"
+               f"[bl][mk]alphamerge,fade=t=in:st={S1:.3f}:d=0.4:alpha=1[blf];"
+               f"[m0][blf]overlay=0:{by}:eof_action=pass:format=auto[m2];"
+               f"[{ni + 1}:v]format=rgba,fade=t=in:st={S1:.3f}:d=0.4:alpha=1[plf];"
+               f"[m2][plf]overlay=0:{by}:eof_action=pass:format=auto[m3];")
+        ni += 2; cur = "m3"
     for si, sc in enumerate(scenes):
         S, E = scene_start[si] / FPS, scene_start[si + 1] / FPS
         if si == 0 and spec.get("haak"):
@@ -341,18 +370,23 @@ def maak_formaat(spec, base, fmt, uit):
             fc += f"[{cur}][{ni}:v]overlay=0:{lay['haak_cy'] - bh // 2}:eof_action=pass:format=auto[h];"
             ni += 1; cur = "h"
         if sc.get("tekst"):
-            png = os.path.join(tmp, f"tekst{si}.png"); bh = tekst_png(sc["tekst"], W, size, png)
-            y = lay["tekst_cy"] - bh // 2
+            png = os.path.join(tmp, f"tekst{si}.png")
+            if balk:
+                bh = tekst_png(sc["tekst"], W, size, png, bh=bbh, band=False); y = by
+            else:
+                bh = tekst_png(sc["tekst"], W, size, png); y = lay["tekst_cy"] - bh // 2
             laatste = si == len(scenes) - 1
             ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{Tb + 1:.3f}", "-i", png]
             uitf = "" if laatste else f",fade=t=out:st={E - 0.42:.3f}:d=0.34:alpha=1"
+            rijs = 8 if balk else 14
             fc += (f"[{ni}:v]format=rgba,fade=t=in:st={S + 0.08:.3f}:d=0.36:alpha=1{uitf}[t{si}];"
-                   f"[{cur}][t{si}]overlay=x=0:y='{y}+14*pow(1-min(1\\,max(0\\,(t-{S + 0.08:.3f})/0.5))\\,2)':"
+                   f"[{cur}][t{si}]overlay=x=0:y='{y}+{rijs}*pow(1-min(1\\,max(0\\,(t-{S + 0.08:.3f})/0.5))\\,2)':"
                    f"eval=frame:eof_action=pass:format=auto[c{si}];")
             ni += 1; cur = f"c{si}"
     ins += ["-i", eind]
+    vign = "vignette=angle=PI/7," if spec.get("vignet") else ""
     fc += (f"[{ni}:v]settb=AVTB,fps={FPS},format=yuv420p[e];[{cur}]settb=AVTB,fps={FPS},format=yuv420p[bb];"
-           f"[bb][e]xfade=transition=fade:duration={XE}:offset={Tb - XE:.4f},noise=alls=2:allf=t,format=yuv420p[v];")
+           f"[bb][e]xfade=transition=fade:duration={XE}:offset={Tb - XE:.4f},{vign}noise=alls=2:allf=t,format=yuv420p[v];")
     ni += 1
     a_in, af = mr.audio_args(muziek, total, ni)
     tmp_uit = os.path.join(tmp, "uit.tmp.mp4")
