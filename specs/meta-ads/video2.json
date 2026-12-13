@@ -1,0 +1,150 @@
+{
+ "naam": "Meta Ads video 2 plaatsing",
+ "bron": "src/Mera.mp4",
+ "kop": [
+  "Tocht in huis?",
+  "Laat uw ramen opmeten."
+ ],
+ "punten": [
+  "Ramen en deuren in PVC en aluminium, op maat",
+  "Meer dan 20 jaar ervaring",
+  "Hulp bij Mijn VerbouwPremie en EPB-documenten"
+ ],
+ "scenes": [
+  {
+   "clips": [
+    {
+     "start": 10.97,
+     "einde": 12.07,
+     "cx": [
+      0.3,
+      0.3
+     ],
+     "zoom": [
+      1.2,
+      1.4
+     ],
+     "ax": [
+      0,
+      0
+     ]
+    },
+    {
+     "start": 12.07,
+     "einde": 13.1,
+     "cx": [
+      0.42,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "start": 18.43,
+     "einde": 19.97,
+     "cx": [
+      0.55,
+      0.55
+     ]
+    },
+    {
+     "start": 68.57,
+     "einde": 70.37,
+     "cx": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "start": 28.47,
+     "einde": 29.5,
+     "cx": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "start": 55.97,
+     "einde": 56.93,
+     "cx": [
+      0.45,
+      0.45
+     ]
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "start": 26.53,
+     "einde": 27.43,
+     "cx": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "start": 47.63,
+     "einde": 49.07,
+     "cx": [
+      0.45,
+      0.45
+     ]
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "start": 80.87,
+     "einde": 81.9,
+     "cx": [
+      0.52,
+      0.52
+     ]
+    },
+    {
+     "start": 81.9,
+     "einde": 82.83,
+     "cx": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "clips": [
+    {
+     "start": 84.23,
+     "einde": 85.3,
+     "cx": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "start": 86.27,
+     "einde": 87.67,
+     "cx": [
+      0.42,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "still": 85.8,
+   "cx": [
+    0.5,
+    0.5
+   ]
+  }
+ ]
+}

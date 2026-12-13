@@ -1,0 +1,56 @@
+{
+ "naam": "Meta Ads video 3 realisaties",
+ "kop": [
+  "Nieuwe ramen en deuren",
+  "op maat geplaatst."
+ ],
+ "punten": [
+  "Eigen plaatsingsteam, geen onderaannemers",
+  "10 jaar garantie op de plaatsing",
+  "Gratis opmeting aan huis, zonder verplichtingen"
+ ],
+ "scenes": [
+  {
+   "foto": "src/fotos/huis-rode-baksteen.jpg",
+   "focus": 0.55,
+   "hoogte": 0.44,
+   "beweging": "in"
+  },
+  {
+   "foto": "src/fotos/aanbouw-hoekraam.jpg",
+   "focus": 0.45,
+   "hoogte": 0.55,
+   "beweging": "pan-rechts"
+  },
+  {
+   "foto": "src/fotos/voordeur-zwart.jpg",
+   "focus": 0.5,
+   "hoogte": 0.4,
+   "beweging": "uit"
+  },
+  {
+   "foto": "src/fotos/dubbele-deur-bijgebouw.jpg",
+   "focus": 0.5,
+   "hoogte": 0.55,
+   "beweging": "in"
+  },
+  {
+   "foto": "src/fotos/voordeur-antraciet.jpg",
+   "focus": 0.45,
+   "hoogte": 0.4,
+   "beweging": "uit"
+  },
+  {
+   "foto": "src/fotos/voordeur-houtlook.jpg",
+   "focus": 0.5,
+   "hoogte": 0.42,
+   "beweging": "in"
+  },
+  {
+   "foto": "src/fotos/woning-voordeur-poort.jpg",
+   "focus": 0.55,
+   "hoogte": 0.58,
+   "beweging": "in"
+  }
+ ]
+}
