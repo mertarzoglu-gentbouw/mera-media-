@@ -84,22 +84,34 @@ def tekstgrootte(alle_regels, W):
     return size
 
 
-def tekst_png(regels, W, size, pad, bh=400, band=True):
+def tekst_png(regels, W, size, pad, bh=400, band=True, lijn=True, kleur2=None, schaduw=0.65):
     """Ondertitel: eerste regel vet en wit, tweede regel lichter; dunne groene lijn erboven; zachte donkere band."""
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
     if band:
         bg = Image.new("RGBA", (W, bh), (0, 0, 0, 255)); bg.putalpha(mr.zachte_band(bh, 175)); im.alpha_composite(bg)
     laag = Image.new("RGBA", (W, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(laag)
     lh = int(size * 1.3)
-    y = (bh - lh * len(regels)) // 2 + (8 if band else 12)
-    d.rectangle([(W - 72) // 2, y - (26 if band else 20), (W + 72) // 2, y - (23 if band else 17)], fill=mr.ACCENT + (255,))
+    y = (bh - lh * len(regels)) // 2 + ((8 if band else 12) if lijn else -4)
+    if lijn:
+        d.rectangle([(W - 72) // 2, y - (26 if band else 20), (W + 72) // 2, y - (23 if band else 17)], fill=mr.ACCENT + (255,))
     for k, r in enumerate(regels):
         ft = mr.font(size, 700 if k == 0 else 500)
         w = d.textlength(r, font=ft)
-        d.text(((W - w) / 2, y + k * lh), r, font=ft, fill=(255, 255, 255, 255) if k == 0 else mr.CREME + (255,))
-    im.alpha_composite(mr.met_schaduw(laag, 0.65, 8))
+        d.text(((W - w) / 2, y + k * lh), r, font=ft,
+               fill=(255, 255, 255, 255) if k == 0 else tuple(kleur2 or mr.CREME) + (255,))
+    im.alpha_composite(mr.met_schaduw(laag, schaduw, 8) if schaduw > 0 else laag)
     im.save(pad)
     return bh
+
+
+def logo_groen():
+    """Het groen van de M uit het originele logo (meest voorkomende groene tint)."""
+    lg = np.asarray(Image.open(mr.LOGO_WIT).convert("RGBA")).reshape(-1, 4).astype(int)
+    g = lg[(lg[:, 3] > 230) & (lg[:, 1] > lg[:, 0] + 25) & (lg[:, 1] > lg[:, 2] + 25)]
+    if not len(g):
+        return (23, 83, 0)
+    kl, aantal = np.unique(g[:, :3], axis=0, return_counts=True)
+    return tuple(int(v) for v in kl[aantal.argmax()])
 
 
 def haak_mov(regels, n, W, pad):
@@ -211,6 +223,11 @@ def clip_seg(bron, c, fi, W, H, n, pad):
         y0 = c.get("y0"); y0 = y0[fi] if isinstance(y0, (list, tuple)) else y0
         y0 = (ih - ch) // 2 if y0 is None else min(max(0, int(y0)), ih - ch)
         snij = f"crop={cw}:{ch}:0:{y0}"
+    if c.get("wis"):                              # tekst die al in de bron staat weghalen: strook vullen vanuit de rijen erboven en eronder
+        yt, yb = int(c["wis"][0]), int(c["wis"][1]); wh = (yb - yt) // 2 * 2
+        snij = (f"split=3[wm][wa][wb];[wa]crop=iw:6:0:{yt - 8},scale=iw:{wh}:flags=bilinear[wat];"
+                f"[wb]crop=iw:6:0:{yt + wh + 2},scale=iw:{wh}:flags=bilinear[wbt];"
+                f"[wat][wbt]blend=all_expr='A*(1-Y/H)+B*Y/H'[wp];[wm][wp]overlay=0:{yt}," + snij)
     z = c.get("zoom", 1.0); z = z[fi] if isinstance(z, (list, tuple)) else z
     cy = c.get("cy", 0.5); cy = cy[fi] if isinstance(cy, (list, tuple)) else cy
     if z > 1.001:                                 # licht inzoomen om het onderwerp boven de ondertitel te houden
@@ -336,14 +353,30 @@ def maak_formaat(spec, base, fmt, uit):
             prev = nxt
     ni = m
     ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{Tb + 1:.3f}", "-i", kd]
-    fc += f"[{ni}:v]format=rgba[kd];[b0][kd]overlay=0:0:eof_action=pass:format=auto[b1];"
+    basis = "b0"
+    if spec.get("vignet"):                       # vignet alleen op het beeld, niet op logo, balk of tekst
+        fc += "[b0]vignette=angle=PI/7[b0v];"; basis = "b0v"
+    fc += f"[{ni}:v]format=rgba[kd];[{basis}][kd]overlay=0:0:eof_action=pass:format=auto[b1];"
     ni += 1; cur = "b1"
     alle = [sc["tekst"] for sc in scenes if sc.get("tekst")]
     size = tekstgrootte(alle, W)
     balk = spec.get("balk")
+    massief = None
     if balk:
-        # matglazen balk: wazige, donkere strook met zachte randen; dekt ook tekst af die al in de bronvideo staat
         size = min(size, 54)
+        S1 = next(scene_start[i] for i, sc in enumerate(scenes) if sc.get("tekst")) / FPS
+        massief = balk.get("kleur")
+    if balk and massief:
+        # volle balk in één kleur (standaard het groen van de M uit het logo): dekt alles eronder volledig af
+        bbh = int(balk.get("hoogte", 206)); by = int(balk[fmt]) - bbh // 2
+        kleur = logo_groen() if massief == "logo" else tuple(massief)
+        pl = os.path.join(tmp, "balk_kleur.png"); Image.new("RGBA", (W, bbh), kleur + (255,)).save(pl)
+        ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{Tb + 1:.3f}", "-i", pl]
+        fc += (f"[{ni}:v]format=rgba,fade=t=in:st={S1:.3f}:d=0.35:alpha=1[plf];"
+               f"[{cur}][plf]overlay=0:{by}:eof_action=pass:format=auto[m3];")
+        ni += 1; cur = "m3"
+    elif balk:
+        # matglazen balk: wazige, donkere strook met zachte randen
         vol, veer = 190, 46
         bbh = vol + 2 * veer; by = int(balk[fmt]) - bbh // 2
         kol = Image.new("L", (1, bbh))
@@ -352,7 +385,6 @@ def maak_formaat(spec, base, fmt, uit):
         mk = os.path.join(tmp, "balk_masker.png"); kol.resize((W, bbh)).save(mk)
         pl = os.path.join(tmp, "balk_plaat.png")
         plaat = Image.new("RGBA", (W, bbh), (6, 8, 7, 255)); plaat.putalpha(kol.resize((W, bbh)).point(lambda v: int(v * 0.66))); plaat.save(pl)
-        S1 = next(scene_start[i] for i, sc in enumerate(scenes) if sc.get("tekst")) / FPS
         ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{Tb + 1:.3f}", "-i", mk,
                 "-loop", "1", "-framerate", str(FPS), "-t", f"{Tb + 1:.3f}", "-i", pl]
         fc += (f"[{cur}]split[m0][m1];[m1]crop={W}:{bbh}:0:{by},gblur=sigma=26:steps=2[bl];[{ni}:v]format=gray[mk];"
@@ -371,7 +403,9 @@ def maak_formaat(spec, base, fmt, uit):
             ni += 1; cur = "h"
         if sc.get("tekst"):
             png = os.path.join(tmp, f"tekst{si}.png")
-            if balk:
+            if balk and massief:
+                bh = tekst_png(sc["tekst"], W, size, png, bh=bbh, band=False, lijn=False, kleur2=(255, 255, 255), schaduw=0.0); y = by
+            elif balk:
                 bh = tekst_png(sc["tekst"], W, size, png, bh=bbh, band=False); y = by
             else:
                 bh = tekst_png(sc["tekst"], W, size, png); y = lay["tekst_cy"] - bh // 2
@@ -384,7 +418,7 @@ def maak_formaat(spec, base, fmt, uit):
                    f"eval=frame:eof_action=pass:format=auto[c{si}];")
             ni += 1; cur = f"c{si}"
     ins += ["-i", eind]
-    vign = "vignette=angle=PI/7," if spec.get("vignet") else ""
+    vign = ""
     fc += (f"[{ni}:v]settb=AVTB,fps={FPS},format=yuv420p[e];[{cur}]settb=AVTB,fps={FPS},format=yuv420p[bb];"
            f"[bb][e]xfade=transition=fade:duration={XE}:offset={Tb - XE:.4f},{vign}noise=alls=2:allf=t,format=yuv420p[v];")
     ni += 1
