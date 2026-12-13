@@ -1,0 +1,89 @@
+{
+ "naam": "Meta Ads B werffoto's",
+ "haak": [
+  "Tocht in huis?",
+  "Hoge energiefactuur?"
+ ],
+ "scenes": [
+  {
+   "tekst": null,
+   "foto": "src/fotos/huis-rode-baksteen.jpg",
+   "focus": [
+    0.62,
+    0.55
+   ],
+   "beweging": "in"
+  },
+  {
+   "tekst": [
+    "Nieuwe ramen en deuren",
+    "op maat, in PVC en aluminium"
+   ],
+   "foto": "src/fotos/aanbouw-hoekraam.jpg",
+   "focus": [
+    0.45,
+    0.45
+   ],
+   "beweging": "pan-rechts"
+  },
+  {
+   "tekst": [
+    "Meer dan 20 jaar ervaring"
+   ],
+   "foto": "src/fotos/voordeur-zwart.jpg",
+   "focus": 0.5,
+   "hoogte": [
+    0.42,
+    0.45
+   ],
+   "beweging": "uit"
+  },
+  {
+   "tekst": [
+    "Eigen plaatsingsteam,",
+    "geen onderaannemers"
+   ],
+   "foto": "src/fotos/dubbele-deur-bijgebouw.jpg",
+   "focus": 0.5,
+   "beweging": "in"
+  },
+  {
+   "tekst": [
+    "10 jaar garantie",
+    "op de plaatsing"
+   ],
+   "foto": "src/fotos/voordeur-antraciet.jpg",
+   "focus": 0.45,
+   "hoogte": [
+    0.42,
+    0.45
+   ],
+   "beweging": "uit"
+  },
+  {
+   "tekst": [
+    "Hulp bij Mijn VerbouwPremie",
+    "en EPB-documenten"
+   ],
+   "foto": "src/fotos/voordeur-houtlook.jpg",
+   "focus": 0.5,
+   "hoogte": [
+    0.45,
+    0.48
+   ],
+   "beweging": "in"
+  },
+  {
+   "tekst": [
+    "Gratis opmeting aan huis,",
+    "zonder verplichtingen"
+   ],
+   "foto": "src/fotos/woning-voordeur-poort.jpg",
+   "focus": [
+    0.55,
+    0.52
+   ],
+   "beweging": "in"
+  }
+ ]
+}

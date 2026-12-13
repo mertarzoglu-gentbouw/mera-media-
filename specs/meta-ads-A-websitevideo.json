@@ -1,0 +1,169 @@
+{
+ "naam": "Meta Ads A websitevideo",
+ "bron": "src/Mera.mp4",
+ "haak": [
+  "Oude ramen?",
+  "Tocht in huis?"
+ ],
+ "scenes": [
+  {
+   "tekst": null,
+   "clips": [
+    {
+     "start": 10.97,
+     "einde": 12.07,
+     "cx": [
+      0.45,
+      0.4
+     ]
+    },
+    {
+     "start": 12.07,
+     "einde": 13.1,
+     "cx": [
+      0.42,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Nieuwe ramen en deuren",
+    "op maat, in PVC en aluminium"
+   ],
+   "clips": [
+    {
+     "start": 18.43,
+     "einde": 19.97,
+     "cx": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "start": 68.57,
+     "einde": 70.37,
+     "cx": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Meer dan 20 jaar ervaring"
+   ],
+   "clips": [
+    {
+     "start": 28.47,
+     "einde": 29.5,
+     "cx": [
+      0.55,
+      0.6
+     ]
+    },
+    {
+     "start": 55.97,
+     "einde": 56.93,
+     "cx": [
+      0.36,
+      0.45
+     ],
+     "zoom": [
+      1.16,
+      1.0
+     ],
+     "cy": [
+      1.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Eigen plaatsingsteam,",
+    "geen onderaannemers"
+   ],
+   "clips": [
+    {
+     "start": 26.53,
+     "einde": 27.43,
+     "cx": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "start": 47.63,
+     "einde": 49.07,
+     "cx": [
+      0.45,
+      0.45
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "10 jaar garantie",
+    "op de plaatsing"
+   ],
+   "clips": [
+    {
+     "start": 80.87,
+     "einde": 81.9,
+     "cx": [
+      0.52,
+      0.52
+     ]
+    },
+    {
+     "start": 81.9,
+     "einde": 82.83,
+     "cx": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Hulp bij Mijn VerbouwPremie",
+    "en EPB-documenten"
+   ],
+   "clips": [
+    {
+     "start": 84.23,
+     "einde": 85.3,
+     "cx": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "start": 86.27,
+     "einde": 87.67,
+     "cx": [
+      0.38,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "tekst": [
+    "Gratis opmeting aan huis,",
+    "zonder verplichtingen"
+   ],
+   "still": 85.8,
+   "cx": [
+    0.5,
+    0.5
+   ]
+  }
+ ]
+}
