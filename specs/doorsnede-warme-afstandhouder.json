@@ -1,0 +1,420 @@
+{
+ "reeks": "WAT ZIT ERIN?  ·  05",
+ "hook": [
+  "Wat zit er tussen",
+  "*de glasbladen?*"
+ ],
+ "duur": 25.0,
+ "muziek": "auto",
+ "objecten": {
+  "rand": {
+   "schaal": 10.2,
+   "lengte": 50,
+   "delen": [
+    {
+     "id": "p1",
+     "kleur": "glas",
+     "poly": [
+      [
+       0,
+       -5
+      ],
+      [
+       4,
+       -5
+      ],
+      [
+       4,
+       50
+      ],
+      [
+       0,
+       50
+      ]
+     ],
+     "in": {
+      "t": 0.0,
+      "duur": 0.9,
+      "van": [
+       -30,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "kleur": "glas",
+     "poly": [
+      [
+       20,
+       -5
+      ],
+      [
+       24,
+       -5
+      ],
+      [
+       24,
+       50
+      ],
+      [
+       20,
+       50
+      ]
+     ],
+     "in": {
+      "t": 0.15,
+      "duur": 0.9,
+      "van": [
+       30,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "kit",
+     "kleur": "kit",
+     "poly": [
+      [
+       4,
+       -5
+      ],
+      [
+       20,
+       -5
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "in": {
+      "t": 0.6,
+      "duur": 0.8,
+      "van": [
+       0,
+       0,
+       -160
+      ]
+     }
+    },
+    {
+     "id": "alu",
+     "kleur": "alu",
+     "prio": 1,
+     "poly": [
+      [
+       4,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "gaten": [
+      [
+       [
+        5.2,
+        1.2
+       ],
+       [
+        18.8,
+        1.2
+       ],
+       [
+        18.8,
+        6.8
+       ],
+       [
+        5.2,
+        6.8
+       ]
+      ]
+     ],
+     "in": {
+      "t": 0.5,
+      "duur": 0.8,
+      "van": [
+       0,
+       0,
+       -160
+      ]
+     },
+     "uit": {
+      "t": 10.3,
+      "duur": 0.7,
+      "naar": [
+       0,
+       -120,
+       0
+      ]
+     }
+    },
+    {
+     "id": "warm",
+     "kleur": "afstandhouder",
+     "prio": 1,
+     "poly": [
+      [
+       4,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "gaten": [
+      [
+       [
+        5.2,
+        1.2
+       ],
+       [
+        18.8,
+        1.2
+       ],
+       [
+        18.8,
+        6.8
+       ],
+       [
+        5.2,
+        6.8
+       ]
+      ]
+     ],
+     "in": {
+      "t": 10.7,
+      "duur": 0.8,
+      "van": [
+       0,
+       -120,
+       0
+      ]
+     }
+    }
+   ],
+   "deeltjes": [
+    {
+     "regio": [
+      0.5,
+      2.0,
+      23.5,
+      6.0
+     ],
+     "n": 14,
+     "van": 7.0,
+     "tot": 10.3,
+     "as": "x",
+     "richting": 1,
+     "snelheid": 2.0
+    }
+   ]
+  }
+ },
+ "sporen": [
+  {
+   "obj": "rand",
+   "van": 0.0,
+   "tot": 16.0,
+   "pos": [
+    790,
+    1000
+   ],
+   "yaw": [
+    26,
+    34
+   ],
+   "pitch": [
+    14,
+    18
+   ],
+   "uit": [
+    0,
+    1300
+   ],
+   "uit_duur": 0.7,
+   "schaduw_y": 420
+  }
+ ],
+ "labels": [
+  {
+   "van": 3.2,
+   "tot": 10.2,
+   "obj": "rand",
+   "delen": [
+    "p1",
+    "p2"
+   ],
+   "anker": [
+    22,
+    30
+   ],
+   "nr": "01",
+   "tekst": "Twee glasbladen",
+   "sub": "met een spouw ertussen",
+   "pos": [
+    84,
+    660
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 4.6,
+   "tot": 10.2,
+   "obj": "rand",
+   "delen": [
+    "alu"
+   ],
+   "anker": [
+    12,
+    4
+   ],
+   "nr": "02",
+   "tekst": "Afstandhouder",
+   "sub": "in aluminium: geleidt warmte",
+   "pos": [
+    84,
+    1010
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 11.2,
+   "tot": 15.7,
+   "obj": "rand",
+   "delen": [
+    "warm"
+   ],
+   "anker": [
+    12,
+    4
+   ],
+   "nr": "03",
+   "tekst": "Warme afstandhouder",
+   "sub": "kunststof, bij ons standaard zwart",
+   "pos": [
+    84,
+    1010
+   ],
+   "kant": "links"
+  }
+ ],
+ "tekstjes": [
+  {
+   "van": 2.0,
+   "tot": 15.6,
+   "obj": "rand",
+   "anker": [
+    2,
+    -12
+   ],
+   "tekst": "BINNEN"
+  },
+  {
+   "van": 2.0,
+   "tot": 15.6,
+   "obj": "rand",
+   "anker": [
+    22,
+    -12
+   ],
+   "tekst": "BUITEN"
+  }
+ ],
+ "ondertitels": [
+  {
+   "van": 1.0,
+   "tot": 3.1,
+   "tekst": "Het zwakke punt van isolerend glas? De rand."
+  },
+  {
+   "van": 3.2,
+   "tot": 6.8,
+   "tekst": "Een afstandhouder houdt de glasbladen uit elkaar en sluit de spouw af."
+  },
+  {
+   "van": 6.9,
+   "tot": 10.3,
+   "tekst": "Een gewone afstandhouder in aluminium laat warmte door naar buiten."
+  },
+  {
+   "van": 10.4,
+   "tot": 13.1,
+   "tekst": "Een warme afstandhouder is van kunststof en laat minder warmte door."
+  },
+  {
+   "van": 13.2,
+   "tot": 15.9,
+   "tekst": "Zo verliest de rand minder warmte en is er minder kans op condens."
+  }
+ ],
+ "kaarten": [
+  {
+   "van": 16.2,
+   "tot": 21.4,
+   "soort": "balken",
+   "y": 680,
+   "groepen": [
+    {
+     "titel": "Extra warmteverlies aan de glasrand",
+     "uitleg": "tabelwaarde volgens Buildwise, in W/(m·K): hoe lager, hoe beter",
+     "rijen": [
+      {
+       "naam": "Gewoon",
+       "waarde": 0.08,
+       "tekst": "0,08"
+      },
+      {
+       "naam": "Warm",
+       "waarde": 0.06,
+       "tekst": "0,06",
+       "accent": true
+      }
+     ]
+    }
+   ],
+   "onder": "Buildwise raadt aan om altijd een thermisch verbeterde afstandhouder te gebruiken."
+  },
+  {
+   "van": 21.5,
+   "tot": 25.0,
+   "soort": "vergelijk",
+   "y": 680,
+   "kolommen": [
+    {
+     "titel": "Bewaar deze video",
+     "punten": [
+      "Vraag bij elke offerte welke afstandhouder er in het glas zit",
+      "Bij Mera: standaard een warme afstandhouder in zwart"
+     ]
+    }
+   ],
+   "onder": "Handig voor uw renovatie. Of stuur door naar wie nieuwe ramen zoekt."
+  }
+ ]
+}
