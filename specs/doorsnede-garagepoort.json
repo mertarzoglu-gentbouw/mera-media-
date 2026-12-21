@@ -1,0 +1,545 @@
+{
+ "reeks": "WAT ZIT ERIN?  ·  06",
+ "hook": [
+  "Wat zit er in een",
+  "*garagepoort?*"
+ ],
+ "duur": 27.0,
+ "muziek": "auto",
+ "objecten": {
+  "poort": {
+   "schaal": 2.7,
+   "lengte": 150,
+   "delen": [
+    {
+     "id": "b0",
+     "kleur": "staal",
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       105
+      ],
+      [
+       0,
+       105
+      ]
+     ],
+     "in": {
+      "t": 0.2,
+      "duur": 0.9,
+      "van": [
+       -90,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "k0",
+     "kleur": "schuim",
+     "poly": [
+      [
+       3,
+       0
+      ],
+      [
+       37,
+       0
+      ],
+      [
+       37,
+       105
+      ],
+      [
+       3,
+       105
+      ]
+     ],
+     "in": {
+      "t": 0.30000000000000004,
+      "duur": 0.9,
+      "van": [
+       0,
+       0,
+       -160
+      ]
+     }
+    },
+    {
+     "id": "i0",
+     "kleur": "wit",
+     "poly": [
+      [
+       37,
+       0
+      ],
+      [
+       40,
+       0
+      ],
+      [
+       40,
+       105
+      ],
+      [
+       37,
+       105
+      ]
+     ],
+     "in": {
+      "t": 0.4,
+      "duur": 0.9,
+      "van": [
+       90,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "kleur": "staal",
+     "poly": [
+      [
+       0,
+       107
+      ],
+      [
+       3,
+       107
+      ],
+      [
+       3,
+       212
+      ],
+      [
+       0,
+       212
+      ]
+     ],
+     "in": {
+      "t": 0.45,
+      "duur": 0.9,
+      "van": [
+       -90,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "k1",
+     "kleur": "schuim",
+     "poly": [
+      [
+       3,
+       107
+      ],
+      [
+       37,
+       107
+      ],
+      [
+       37,
+       212
+      ],
+      [
+       3,
+       212
+      ]
+     ],
+     "in": {
+      "t": 0.55,
+      "duur": 0.9,
+      "van": [
+       0,
+       0,
+       -160
+      ]
+     }
+    },
+    {
+     "id": "i1",
+     "kleur": "wit",
+     "poly": [
+      [
+       37,
+       107
+      ],
+      [
+       40,
+       107
+      ],
+      [
+       40,
+       212
+      ],
+      [
+       37,
+       212
+      ]
+     ],
+     "in": {
+      "t": 0.65,
+      "duur": 0.9,
+      "van": [
+       90,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "naad",
+     "kleur": "dichting",
+     "poly": [
+      [
+       0,
+       105
+      ],
+      [
+       40,
+       105
+      ],
+      [
+       40,
+       107
+      ],
+      [
+       0,
+       107
+      ]
+     ],
+     "prio": 1,
+     "in": {
+      "t": 0.9,
+      "duur": 0.7,
+      "van": [
+       0,
+       0,
+       -160
+      ]
+     }
+    },
+    {
+     "id": "arm",
+     "kleur": "staal",
+     "poly": [
+      [
+       40,
+       97
+      ],
+      [
+       50,
+       97
+      ],
+      [
+       50,
+       115
+      ],
+      [
+       40,
+       115
+      ]
+     ],
+     "in": {
+      "t": 1.5,
+      "duur": 0.7,
+      "van": [
+       60,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "rol",
+     "kleur": "polyamide",
+     "prio": 1,
+     "poly": [
+      [
+       60.5,
+       106.0
+      ],
+      [
+       59.96,
+       108.39
+      ],
+      [
+       58.43,
+       110.3
+      ],
+      [
+       56.22,
+       111.36
+      ],
+      [
+       53.78,
+       111.36
+      ],
+      [
+       51.57,
+       110.3
+      ],
+      [
+       50.04,
+       108.39
+      ],
+      [
+       49.5,
+       106.0
+      ],
+      [
+       50.04,
+       103.61
+      ],
+      [
+       51.57,
+       101.7
+      ],
+      [
+       53.78,
+       100.64
+      ],
+      [
+       56.22,
+       100.64
+      ],
+      [
+       58.43,
+       101.7
+      ],
+      [
+       59.96,
+       103.61
+      ]
+     ],
+     "in": {
+      "t": 1.6,
+      "duur": 0.7,
+      "van": [
+       60,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "motor",
+     "kleur": "afstandhouder",
+     "poly": [
+      [
+       34,
+       220
+      ],
+      [
+       76,
+       220
+      ],
+      [
+       76,
+       238
+      ],
+      [
+       34,
+       238
+      ]
+     ],
+     "in": {
+      "t": 9.6,
+      "duur": 0.8,
+      "van": [
+       0,
+       90,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "sporen": [
+  {
+   "obj": "poort",
+   "van": 0.0,
+   "tot": 17.0,
+   "pos": [
+    760,
+    960
+   ],
+   "yaw": [
+    24,
+    32
+   ],
+   "pitch": [
+    12,
+    16
+   ],
+   "uit": [
+    0,
+    1300
+   ],
+   "uit_duur": 0.7,
+   "schaduw_y": 420
+  }
+ ],
+ "labels": [
+  {
+   "van": 3.2,
+   "tot": 16.6,
+   "obj": "poort",
+   "delen": [
+    "k0",
+    "k1"
+   ],
+   "anker": [
+    20,
+    170
+   ],
+   "nr": "01",
+   "tekst": "Geïsoleerde panelen",
+   "sub": "40 mm dik",
+   "pos": [
+    70,
+    830
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 5.8,
+   "tot": 16.6,
+   "obj": "poort",
+   "delen": [
+    "naad"
+   ],
+   "anker": [
+    12,
+    106
+   ],
+   "nr": "02",
+   "tekst": "Vingerklembeveiliging",
+   "sub": "tussen de panelen",
+   "pos": [
+    70,
+    1010
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 8.0,
+   "tot": 16.6,
+   "obj": "poort",
+   "delen": [
+    "arm",
+    "rol"
+   ],
+   "anker": [
+    55,
+    106
+   ],
+   "nr": "03",
+   "tekst": "Rails aan beide kanten",
+   "sub": "looprollen leiden de poort omhoog",
+   "pos": [
+    70,
+    1190
+   ],
+   "kant": "links"
+  },
+  {
+   "van": 10.6,
+   "tot": 16.6,
+   "obj": "poort",
+   "delen": [
+    "motor"
+   ],
+   "anker": [
+    55,
+    229
+   ],
+   "nr": "04",
+   "tekst": "Motor",
+   "sub": "met afstandsbediening",
+   "pos": [
+    70,
+    640
+   ],
+   "kant": "links"
+  }
+ ],
+ "ondertitels": [
+  {
+   "van": 1.0,
+   "tot": 3.1,
+   "tekst": "Een sectionale poort: zo zit hij in elkaar."
+  },
+  {
+   "van": 3.2,
+   "tot": 5.7,
+   "tekst": "De panelen zijn 40 mm dik en geïsoleerd."
+  },
+  {
+   "van": 5.8,
+   "tot": 7.9,
+   "tekst": "Tussen de panelen: beveiliging tegen geklemde vingers."
+  },
+  {
+   "van": 8.0,
+   "tot": 10.5,
+   "tekst": "Rails leiden de poort omhoog en onder het plafond."
+  },
+  {
+   "van": 10.6,
+   "tot": 13.6,
+   "tekst": "De motor opent en sluit de poort met een afstandsbediening."
+  },
+  {
+   "van": 13.7,
+   "tot": 16.9,
+   "tekst": "Van buitenaf openduwen of -trekken? De motorisering voorkomt dat."
+  }
+ ],
+ "kaarten": [
+  {
+   "van": 17.2,
+   "tot": 22.6,
+   "soort": "vergelijk",
+   "y": 680,
+   "kolommen": [
+    {
+     "titel": "Sectionale poort",
+     "punten": [
+      "Opent verticaal: uw oprit blijft vrij",
+      "Stopt en keert terug bij een obstakel",
+      "Honderden RAL-kleuren en afwerkingen"
+     ]
+    }
+   ],
+   "onder": "Liever een kantelpoort of een zijdeur? Ook dat kan."
+  },
+  {
+   "van": 22.7,
+   "tot": 27.0,
+   "soort": "vergelijk",
+   "y": 680,
+   "kolommen": [
+    {
+     "titel": "Bewaar deze video",
+     "punten": [
+      "Vraag naar de dikte van de panelen",
+      "Vraag naar de beveiliging: vingers en obstakels"
+     ]
+    }
+   ],
+   "onder": "Handig voor uw renovatie. Of stuur door naar wie een nieuwe poort zoekt."
+  }
+ ]
+}
